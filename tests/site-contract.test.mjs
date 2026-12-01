@@ -427,7 +427,7 @@ test('the homepage leads with ChainPlanner, RoboSynChallenge and RECAP with defe
   const rows = [...index.matchAll(/<article class="pick[^"]*"[^>]*>[\s\S]*?<\/article>/g)].map((match) => match[0]);
   assert.match(rows[0], /<article class="pick" id="chainplanner"/);
   assert.match(rows[0], /<strong data-i18n="p5r3k">22 of 26<\/strong>/);
-  assert.match(rows[1], /data-i18n="compBadge">RoboSynChallenge 2026 · 1st Place, Simulation Track · Team Lead/);
+  assert.match(rows[1], /data-i18n="compBadge">RoboSynChallenge 2026 · First Prize \(#1 Simulation &amp; Real-Robot\) · Team Lead/);
   assert.match(rows[1], /href="competition\.html"/);
   assert.match(rows[1], /href="competition\.html#methods"/);
   assert.match(rows[1], /href="https:\/\/huggingface\.co\/puheliang\/RoboSynChallenge-fmc3-no1-real"/);

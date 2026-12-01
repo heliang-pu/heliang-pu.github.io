@@ -263,7 +263,7 @@
     <ul class="bullets">
       <li>Robot learning engineer at <b>FMC³ Robotics</b> and part-time M.S. student in Software Engineering (Embodied Robot Manipulation) at <b>East China Normal University</b>.</li>
       <li>Build, post-train, and evaluate real-robot <b>VLA and World Action Model (WAM)</b> policies across robotic arms, dexterous hands, and humanoids, focusing on learning from human corrections and composing short skills into long-horizon tasks.</li>
-      <li>Led team <b>fmc3-no1</b> to <b>1st Place Overall</b> in the <b>NeurIPS 2026 RoboSynChallenge</b> simulation track (first-author technical report), post-trained a real-robot WAM on <b>32×A100</b>, and built <b>ChainPlanner</b> for long-horizon multi-skill execution from single-task data only.</li>
+      <li>Led team <b>fmc3-no1</b> to <b>First Prize (#1 in both Simulation and Real-Robot tracks)</b> at the <b>NeurIPS 2026 RoboSynChallenge</b> (first-author technical report), post-trained a real-robot WAM on <b>32×A100</b>, and built <b>ChainPlanner</b> for long-horizon multi-skill execution from single-task data only.</li>
     </ul>
   </section>
 
@@ -295,7 +295,7 @@
       </div>
       <ul class="bullets">
         <li><b>VLA &amp; WAM Full-Stack Ownership</b>: Own data pipelines, distributed training and post-training (up to 32×A100), method reproduction, and real-robot deployment across bimanual arms, tactile dexterous hands, and humanoid platforms.</li>
-        <li><b>Competition Leadership (RoboSynChallenge)</b>: Led team fmc3-no1 across ten bimanual manipulation tasks; drove simulation data iteration, digital-twin sim-to-real failure diagnosis, multi-model WAM selection, and cluster experiment scheduling.</li>
+        <li><b>Competition Leadership (RoboSynChallenge)</b>: Led team fmc3-no1 to First Prize (#1 in both simulation and real-robot tracks) across ten bimanual manipulation tasks; drove simulation data iteration, digital-twin sim-to-real failure diagnosis, WAM selection, and cluster experiment scheduling.</li>
         <li><b>Closed-Loop Evaluation &amp; Takeover Console</b>: Built a web console for checkpoint/epoch switching, per-checkpoint success logging, leader-arm human takeover, model-free teleoperation, and tablet operation, closing the collect–train–evaluate loop.</li>
       </ul>
     </div>
@@ -346,12 +346,12 @@
 
     <div class="entry">
       <div class="entry-head">
-        <div class="entry-main"><b>RoboSynChallenge 2026 · 1st Place, Simulation (Team Lead)</b><span class="entry-links">[<a href="https://heliang-pu.github.io/competition.html">Sim vs. real</a>] [<a href="https://heliang-pu.github.io/competition.html#methods">Methods</a>] [<a href="https://huggingface.co/puheliang/RoboSynChallenge-fmc3-no1-real">Weights</a>]</span></div>
+        <div class="entry-main"><b>RoboSynChallenge 2026 · First Prize (#1 Sim &amp; Real, Team Lead)</b><span class="entry-links">[<a href="https://heliang-pu.github.io/competition.html">Sim vs. real</a>] [<a href="https://heliang-pu.github.io/competition.html#methods">Methods</a>] [<a href="https://huggingface.co/puheliang/RoboSynChallenge-fmc3-no1-real">Weights</a>]</span></div>
         <div class="entry-time">2026</div>
       </div>
       <ul class="bullets">
-        <li><b>Data-Driven Simulation Recipe</b>: Fine-tuned one π0.5 (openpi / JAX, 50-step delta joint actions, EMA 0.99) per task across ten AgileX CobotMagic bimanual tasks; expanded judge-verified scripted-expert data to ~20k episodes, resampled failure scenes, applied wide domain randomization (pose ×1.6, joint noise ×2, 300 textures, moving top camera), and tuned per-task execution horizons.</li>
-        <li><b>Digital-Twin Diagnosis &amp; 32×A100 WAM Post-Training</b>: Used a digital twin to pinpoint wrist-camera pose shift as the sim-to-real failure cause, then selected Phoenix-MWA (Wan2.2-5B video + ~1B action expert) after multi-model benchmarking and post-trained it on 32×A100 using real data only.</li>
+        <li><b>Data-Driven Simulation Recipe (#1 Sim Track)</b>: Fine-tuned one π0.5 (openpi / JAX, 50-step delta joint actions, EMA 0.99) per task across ten AgileX CobotMagic bimanual tasks; expanded judge-verified scripted-expert data to ~20k episodes, resampled failure scenes, applied wide domain randomization (pose ×1.6, joint noise ×2, 300 textures, moving top camera), and tuned per-task execution horizons.</li>
+        <li><b>Digital-Twin Diagnosis &amp; 32×A100 WAM (#1 Real Track)</b>: Used a digital twin to pinpoint wrist-camera pose shift as the sim-to-real failure cause, then selected Phoenix-MWA (Wan2.2-5B video + ~1B action expert) after multi-model benchmarking and post-trained it on 32×A100 using real data only.</li>
         <li><b>Takeover Data Cleaning &amp; Inference Stabilization</b>: Discovered that failed pre-takeover lead-ins and &gt;0.5 s pauses taught the policy to stall; built automated segment trimming and pause collapsing, plus observation-only adapter rules and training-free RTC soft-mask action-chunk inpainting.</li>
       </ul>
     </div>
@@ -416,7 +416,7 @@
   <section class="sec">
     <h2 class="sec-title">Selected Honors &amp; Awards</h2>
     <ul class="bullets">
-      <li><b>NeurIPS 2026 RoboSynChallenge</b> — 1st Place Overall, Simulation Track (Team Lead, team fmc3-no1), 2026.</li>
+      <li><b>NeurIPS 2026 RoboSynChallenge</b> — First Prize (#1 in Both Simulation &amp; Real-Robot Tracks; Team Lead, fmc3-no1), 2026.</li>
       <li><b>National Scholarship</b> (2024, Ranked #1 overall), National Encouragement Scholarship, and 3× People's Scholarships.</li>
       <li><b>National Robotics &amp; AI Contests (Team Leader)</b>: ICAN Edge AI + Industry Challenge (National 2nd Prize); National Smart Car Competition (National 3rd Prize / East China 2nd Prize); Hangtian Cup Mobile Robot AI Challenge (National 3rd Prize).</li>
     </ul>

@@ -234,7 +234,7 @@
             <article class="pick pick-featured">
               <img class="pick-shot" src="assets/competition/drawer-open-place-tile.webp" alt="RoboSynChallenge drawer task: simulation on the left, real robot on the right" data-i18n-alt="compImgAlt" width="640" height="240" loading="lazy" decoding="async">
               <div class="pick-body">
-                <h3 data-i18n="compBadge">RoboSynChallenge 2026 · 1st Place, Simulation Track · Team Lead</h3>
+                <h3 data-i18n="compBadge">RoboSynChallenge 2026 · First Prize (#1 Simulation &amp; Real-Robot) · Team Lead</h3>
                 <p data-i18n="compDiag">Used a digital twin to pinpoint wrist-camera pose shift as the sim-to-real failure cause, then post-trained Phoenix-MWA on 32×A100 using real data only. Found that failed pre-takeover lead-ins and pauses over 0.5 s taught the policy to stall, and fixed it with takeover-segment trimming, pause collapsing, and RTC soft-mask action-chunk inpainting.</p>
                 <div class="pick-foot">
                   <span class="pick-actions">
@@ -385,8 +385,8 @@
                 </div>
               </div>
               <ul class="plain-list">
-                <li data-i18n="exp1d4">Led team fmc3-no1 to the overall championship of the NeurIPS 2026 RoboSynChallenge simulation track: one π0.5 per task, with most of the score coming from data (more expert data, resampled failure scenes, wider randomization).</li>
-                <li data-i18n="exp1d5">For the real-robot stage, used a digital twin to pinpoint wrist-camera pose shift, post-trained the world action model Phoenix-MWA on real data only, and built a takeover data pipeline that cuts failed lead-ins and pauses to stop the model from stalling.</li>
+                <li data-i18n="exp1d4">Led team fmc3-no1 to First Prize (#1 in both simulation and real-robot tracks) at the NeurIPS 2026 RoboSynChallenge: in simulation, fine-tuned one π0.5 per task, with most of the score coming from data (more expert data, resampled failure scenes, wider randomization).</li>
+                <li data-i18n="exp1d5">For the real-robot stage, used a digital twin to pinpoint wrist-camera pose shift, post-trained the world action model Phoenix-MWA on real data only on 32×A100, and built a takeover data pipeline that cuts failed lead-ins and pauses to eliminate stalls and win #1 in the real-robot track.</li>
                 <li data-i18n="exp1d6">Wrote the observation-only inference rules and action-chunk inpainting, packaged all ten tasks as one-command evaluation for both sim and real, and designed ChainPlanner, a long-horizon planner that chains the ten skills from one instruction.</li>
                 <li data-i18n="exp1d7">Built a web console for real-robot evaluation and data collection: switch weights and epochs, log each checkpoint’s success rate, take over by hand, collect without a model and run it from a tablet, so collection, training and evaluation form one loop.</li>
                 <li data-i18n="exp1d1">Owned the π0.6 RECAP real-robot self-improvement project end to end: relative to the 200-demo cold-start baseline on a phone plug-in task, multi-round human corrections with action chunking and async inference achieved ~2× throughput and roughly halved failures.</li>
@@ -444,7 +444,7 @@
           <h2 data-i18n="secAwards">Awards</h2>
         </div>
         <ul class="award-list">
-          <li><span class="award-year" data-i18n="a7y">NeurIPS</span><span data-i18n="a7l">NeurIPS 2026 RoboSynChallenge: Overall Champion, Simulation Track (Team Lead) · team fmc3-no1</span></li>
+          <li><span class="award-year" data-i18n="a7y">NeurIPS</span><span data-i18n="a7l">NeurIPS 2026 RoboSynChallenge: First Prize — #1 Simulation &amp; Real-Robot Tracks (Team Lead) · team fmc3-no1</span></li>
           <li><span class="award-year" data-i18n="a1y">Scholarship</span><span data-i18n="a1l">2024 National Scholarship (ranked #1 overall) · National Encouragement Scholarship · three consecutive People's Scholarships</span></li>
           <li><span class="award-year" data-i18n="a6y">Edge AI</span><span data-i18n="a6l">ICAN Edge AI + Industry Challenge: National 2nd Prize (team leader)</span></li>
           <li><span class="award-year" data-i18n="a2y">Smart Car</span><span data-i18n="a2l">National Smart Car Competition: Smart Logistics, National 3rd Prize / East China 2nd Prize (team leader) · Smart Healthcare, East China 2nd Prize</span></li>
@@ -458,7 +458,7 @@
   </div>
   <button class="control-btn to-top" type="button" aria-label="Back to top" title="Back to top"><span aria-hidden="true">↑</span></button>
 
-  <script src="assets/i18n.js?v=8e5bbcc5"></script>
+  <script src="assets/i18n.js?v=e24b271d"></script>
   <script src="assets/site.js?v=a5c90034"></script>
 </body>
 </html>
