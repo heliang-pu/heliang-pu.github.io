@@ -23,7 +23,7 @@
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <title>All projects - Heliang Pu</title>
-  <link rel="stylesheet" href="assets/site.css?v=ebff7e64">
+  <link rel="stylesheet" href="assets/site.css?v=5ca5b239">
   <script>
     (function () {
       try {
@@ -146,7 +146,7 @@
                 <li data-i18n="p0b3">Takeover data pipeline &amp; inference rules: built a web console for checkpoint evaluation, leader-arm takeover and tablet control; found that failed pre-takeover lead-ins and pauses over 0.5 s taught the policy to stall, fixed it by trimming failed segments and collapsing pauses, and added observation-only adapter rules plus RTC soft-mask action-chunk inpainting.</li>
                 <li data-i18n="p0b4">Evaluation packaging &amp; technical report: packaged all ten tasks for one-command sim/real evaluation and wrote (first author) the winning team's technical report.</li>
               </ul>
-              <p class="item-links"><a href="competition.html" data-i18n="compLinkTasks">ten tasks, sim vs. real</a><span class="sep">/</span><a href="competition.html#methods" data-i18n="compMethodsLink">Methods</a><span class="sep">/</span><a href="https://huggingface.co/puheliang/RoboSynChallenge-fmc3-no1-real" target="_blank" rel="noreferrer" data-i18n="compLinkWeights">Real-robot weights</a></p>
+              <p class="item-links"><a href="competition.html#solution-video" data-i18n="compTalkLink">Solution video (8:33)</a><span class="sep">/</span><a href="competition.html" data-i18n="compLinkTasks">ten tasks, sim vs. real</a><span class="sep">/</span><a href="competition.html#methods" data-i18n="compMethodsLink">Methods</a><span class="sep">/</span><a href="https://huggingface.co/puheliang/RoboSynChallenge-fmc3-no1-real" target="_blank" rel="noreferrer" data-i18n="compLinkWeights">Real-robot weights</a></p>
             </div>
             <div class="project-side">
               <img class="project-shot" src="assets/competition/drawer-open-place-tile.webp" alt="RoboSynChallenge drawer task: simulation on the left, real robot on the right" data-i18n-alt="compImgAlt" width="640" height="240" loading="lazy" decoding="async">
@@ -169,6 +169,15 @@
                 </div>
               </div>
             </div>
+            <figure class="solution-card project-solution-card">
+              <video class="hero-video" controls preload="none" playsinline width="1920" height="1080" poster="assets/competition/champion-solution.webp" aria-label="Play: NeurIPS 2026 RoboSynChallenge First Prize solution talk (Failure-Driven Flywheel, 8:33)" data-i18n-aria="compTalkVideo">
+                <source src="assets/competition/champion-solution.mp4" type="video/mp4">
+              </video>
+              <figcaption class="hero-caption">
+                <strong data-i18n="compTalkTitle">Winning Solution Talk · Failure-Driven Flywheel (8:33, ZH/EN subtitles)</strong>
+                <span data-i18n="compTalkDesc">Full walkthrough of Team fmc3-no1’s First Prize solution across the Simulation Round (808/1000, 80.8%, score 69.3) and Real-Robot Finals (156/200, 78%, score 58.5)—turning policy failures into better data, representation, and execution.</span>
+              </figcaption>
+            </figure>
           </article>
 
           <article class="project-card" id="recap">
@@ -413,7 +422,7 @@
   </div>
   <button class="control-btn to-top" type="button" aria-label="Back to top" title="Back to top"><span aria-hidden="true">↑</span></button>
 
-  <script src="assets/i18n.js?v=e24b271d"></script>
+  <script src="assets/i18n.js?v=94f46f57"></script>
   <script src="assets/site.js?v=a5c90034"></script>
 </body>
 </html>

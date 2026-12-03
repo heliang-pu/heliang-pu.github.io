@@ -242,17 +242,23 @@ test('the homepage leads with demos, projects and publications, details on other
   for (const page of [competitionPage, projectsPage]) assert.match(page, /<a class="back-link" href="\.\/#/);
 
   // The homepage only links to the clips, and the old demo wall (Release videos, demos/ pages) stays gone.
-  // Homepage videos: hero ChainPlanner 3-step, ChainPlanner 5-step, tissue-sorting, and tablet-tap.
+  // Homepage videos: 4 silent hover-play clips (hero ChainPlanner 3-step, ChainPlanner 5-step,
+  // tissue-sorting, tablet-tap) plus the narrated RoboSynChallenge First Prize solution talk.
   const homeVideos = [...index.matchAll(/<video\b[^>]*>[\s\S]*?<\/video>/g)].map((match) => match[0]);
-  assert.equal(homeVideos.length, 4);
-  assert.equal(tags('source').length, 4);
+  assert.equal(homeVideos.length, 5);
+  assert.equal(tags('source').length, 5);
   const rowsWithVideo = [...index.matchAll(/<article class="pick[^"]*"[^>]*>[\s\S]*?<\/article>/g)]
     .map((match) => match[0])
     .filter((row) => row.includes('<video'))
     .map((row) => row.match(/data-i18n="(p\d+t)"/)?.[1]);
   assert.deepEqual(rowsWithVideo, ['p5t', 'p1t', 'p6t']);
-  // The clips have no sound, so hovering a row may start them; the controls stay for touch screens.
-  for (const video of homeVideos) assert.match(tags('video', video)[0], /\smuted\b/);
+  // Silent demo clips are muted for hover preview; the narrated solution talk keeps audio on.
+  const silentHomeVideos = homeVideos.filter((video) => !video.includes('champion-solution.mp4'));
+  assert.equal(silentHomeVideos.length, 4);
+  for (const video of silentHomeVideos) assert.match(tags('video', video)[0], /\smuted\b/);
+  const talkHomeVideos = homeVideos.filter((video) => video.includes('champion-solution.mp4'));
+  assert.equal(talkHomeVideos.length, 1);
+  assert.doesNotMatch(tags('video', talkHomeVideos[0])[0], /\smuted\b/);
   assert.match(script, /\[data-hover-play\]/);
   for (const source of [index, competitionPage, css, script]) {
     assert.doesNotMatch(source, /releases\/download|site-media|demos\/|demo-card|play-badge/);
@@ -338,6 +344,7 @@ test('project videos are same-origin, load on demand, and stay small', async () 
     for (const [video] of page.matchAll(/<video\b[^>]*>[\s\S]*?<\/video>/g)) {
       const tag = tags('video', video)[0];
       const src = attr(tags('source', video)[0], 'src');
+      if (src === 'assets/competition/champion-solution.mp4') continue;
       const name = src.match(/^assets\/projects\/([a-z0-9-]+)\.mp4$/)?.[1];
       assert.ok(clips.includes(name), src);
       seen.add(name);
@@ -363,6 +370,32 @@ test('project videos are same-origin, load on demand, and stay small', async () 
     }
   }
   assert.deepEqual([...seen].sort(), [...clips].sort());
+});
+
+test('champion solution walkthrough video is same-origin, faststart, narrated, and embedded across key pages', async () => {
+  const src = 'assets/competition/champion-solution.mp4';
+  const poster = 'assets/competition/champion-solution.webp';
+  await access(new URL(poster, root));
+  const bytes = await read(src, null);
+  const head = bytes.subarray(0, 64 * 1024).toString('latin1');
+  const moov = head.indexOf('moov');
+  const mdat = head.indexOf('mdat');
+  assert.ok(moov !== -1 && (mdat === -1 || moov < mdat), `${src} is not faststart`);
+  assert.ok(bytes.length <= 35 * 1024 * 1024, `${src} is ${bytes.length} bytes`);
+
+  for (const [name, page] of [['index.html', index], ['competition.html', competitionPage], ['projects.html', projectsPage]]) {
+    const matches = [...page.matchAll(/<video\b[^>]*>[\s\S]*?<\/video>/g)]
+      .map((m) => m[0])
+      .filter((v) => v.includes(src));
+    assert.equal(matches.length, 1, name);
+    const tag = tags('video', matches[0])[0];
+    assert.equal(attr(tag, 'poster'), poster, name);
+    assert.equal(attr(tag, 'preload'), 'none', name);
+    assert.match(tag, /\scontrols\b/, name);
+    assert.match(tag, /\splaysinline\b/, name);
+    assert.doesNotMatch(tag, /\smuted\b/, name);
+    assert.equal(attr(tag, 'aria-label'), htmlAttr(dictionary.en[attr(tag, 'data-i18n-aria')]), name);
+  }
 });
 
 test('ChainPlanner shows its method figure in the page language and links the code', () => {
