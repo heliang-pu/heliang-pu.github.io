@@ -381,12 +381,12 @@
 
     <div class="entry">
       <div class="entry-head">
-        <div class="entry-main"><b>Camera-Only GUI-Agent Android Tablet Operation (PiPER Arm)</b><span class="entry-links">[<a href="https://github.com/heliang-pu/Robot-use-tablet">Code</a>] [<a href="https://heliang-pu.github.io/projects.html#tablet-tap">Demo</a>]</span></div>
+        <div class="entry-main"><b>RoAgent: Camera-Only Car HMI Robot Testing Agent (PiPER Arm)</b><span class="entry-links">[<a href="https://github.com/heliang-pu/Robot-use-tablet">Code</a>] [<a href="https://heliang-pu.github.io/projects.html#tablet-tap">Demo</a>]</span></div>
         <div class="entry-time">2026</div>
       </div>
       <ul class="bullets">
-        <li><b>Vision-Only Closed Loop (No ADB)</b>: Voice or text commands (SenseVoiceSmall) drive a PiPER arm holding a 3D-printed compliant stylus (5 mm flex travel) to operate an Android tablet using cameras only. Rectified wrist-camera views (1100–1300 px screen width, dual-view glare removal) feed vLLM-served GUI-Owl-1.5 (<b>0.75–1.5 s/step</b>) for taps, long-presses, swipes, and typing.</li>
-        <li><b>Classical Kinematics, Calibration &amp; Error Modeling</b>: Pinocchio IK on a firmware-calibrated URDF with hover-plane transit, perpendicular press, velocity/collision safety guards; eye-to-hand checkerboard calibration (<b>0.11 px</b> reprojection error, <b>0.02°</b> plane-normal repeatability), 14-pose eye-in-hand wrist calibration, real-time ArUco tracking, and leave-one-out adaptive tap-error compensation.</li>
+        <li><b>Single-Model MAI-Gym-9B + FlashLedger Harness</b>: Fine-tuned one <b>MAI-Gym-9B</b> (4-in-1 BF16 LoRA on one RTX 4090) to unify planning, batched screen reading, grounding, and OOV rejection (~6.5× faster grounding than early GUI-Owl-1.5). Designed the <b>FlashLedger</b> execution-ledger harness with coupling-aware selective verification &amp; regression repair, frame/page caching, and a 0-click pre-motion safety gate (blocking AEB-off / factory reset).</li>
+        <li><b>Tag-Free Frontend &amp; Benchmarks</b>: Camera-only runtime (no ADB) with CPU ONNX <b>YOLO11s-seg</b> tag-free screen tracking, exposure locking, Pinocchio IK, and 20-point Legendre / LOO tap compensation (<b>0.58 mm</b> held-out tap error). Achieved <b>99/100</b> on Stress-100 (vs. 83/100 E2E), <b>48/48</b> zero-retrain transfer on Kestra-48, <b>40/40</b> fault detection (0 false alarms), <b>30/30</b> zero-motion blocks, and <b>92.4%</b> audited completion (<b>81.6%</b> admission) over 4 days / <b>222 real-robot runs</b>.</li>
       </ul>
     </div>
   </section>
@@ -404,7 +404,7 @@
       </tr>
       <tr>
         <td class="sk-key">Control &amp; Calibration</td>
-        <td>Pinocchio / URDF forward &amp; inverse kinematics, joint &amp; Cartesian trajectory planning, safety &amp; firmware limits, eye-in-hand / eye-to-hand calibration, ArUco pose tracking, error modeling &amp; compensation, parametric CAD / 3D-printed tooling.</td>
+        <td>Pinocchio / URDF forward &amp; inverse kinematics, joint &amp; Cartesian trajectory planning, safety &amp; firmware limits, eye-in-hand / eye-to-hand calibration, tag-free YOLO11s-seg tracking, Legendre / LOO tap-error compensation, parametric CAD / 3D-printed tooling.</td>
       </tr>
       <tr>
         <td class="sk-key">Systems &amp; Hardware</td>

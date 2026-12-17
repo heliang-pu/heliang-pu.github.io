@@ -395,11 +395,11 @@
 
       <div class="entry">
         <div class="entry-head">
-          <div class="entry-main"><b>PiPER 机械臂 + GUI Agent 操控平板 &amp; 时序记忆研究</b> - 独立开源<span class="sep">|</span><span class="tech-inline">GUI-Owl-1.5、Pinocchio IK、手眼标定、SLA-MEM</span><a class="entry-link" href="https://github.com/heliang-pu/Robot-use-tablet">GitHub</a></div>
+          <div class="entry-main"><b>RoAgent：PiPER 车机测试智能体 &amp; 时序记忆</b> - 独立开源<span class="sep">|</span><span class="tech-inline">MAI-Gym-9B、FlashLedger、YOLO11s-seg、SLA-MEM</span><a class="entry-link" href="https://github.com/heliang-pu/Robot-use-tablet">GitHub</a></div>
           <div class="entry-time">2026</div>
         </div>
         <ul class="bullets">
-          <li><b>纯视觉操控</b>：语音 / 文字指令（SenseVoiceSmall）驱动 PiPER 夹持 3D 打印 5 mm 弹性笔夹纯相机操控安卓平板（无 ADB）；腕部高清看屏（1100–1300 px，双角度去反光）+ vLLM GUI-Owl-1.5（0.75–1.5 s / 步）+ Pinocchio IK、手眼标定（重投影 <b>0.11 px</b>）、ArUco 追踪与留一法误差补偿，配套分层单测与离线软件排练台架。</li>
+          <li><b>模型与 Harness</b>：单卡 4090 四合一 LoRA 微调 <b>MAI-Gym-9B</b> 统一规划 / 批量读屏 / 定位 / 拒识，自研 <b>FlashLedger</b> 执行账本 Harness（耦合回归修复、帧/页缓存、运动前 0 点击高危拦截）；CPU 端 <b>YOLO11s-seg</b> 无标记追踪 + 曝光锁定 + Pinocchio IK / LOO 触控补偿（留出均值 <b>0.58 mm</b>）；Stress-100 <b>99/100</b>（E2E 83）、Kestra-48 <b>48/48</b>、故障检出 <b>40/40</b>（0 误报），4 天 <b>222 次实机</b>人工复核估计完成率 <b>92.4%</b>。</li>
           <li><b>时序记忆法</b>：提出无额外参数的 VLA 短时视频记忆机制（SLA-MEM），仿真十场景平均成功率相对原版 SLA 由 <b>22.0% 提升至 28.5%</b>。</li>
         </ul>
       </div>
@@ -418,7 +418,7 @@
         </tr>
         <tr>
           <td class="sk-key">传统控制与标定</td>
-          <td>掌握 Pinocchio / URDF 正逆运动学、轨迹规划与速度 / 碰撞 / 固件限位安全保护；具备眼在手上 / 手外手眼标定、ArUco 位姿追踪、留一法点按误差补偿及 CAD / 3D 打印末端工装设计能力。</td>
+          <td>掌握 Pinocchio / URDF 正逆运动学、轨迹规划与速度 / 碰撞 / 固件限位安全保护；具备眼在手上 / 手外手眼标定、YOLO11s-seg 无标记追踪、Legendre / 留一法触控误差补偿及 CAD / 3D 打印末端工装设计能力。</td>
         </tr>
         <tr>
           <td class="sk-key">工程栈与真机部署</td>

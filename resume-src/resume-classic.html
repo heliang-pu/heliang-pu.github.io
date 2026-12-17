@@ -511,13 +511,13 @@
 
       <div class="entry">
         <div class="entry-head">
-          <div class="entry-main"><b>PiPER 机械臂 + GUI Agent 操控安卓平板</b> - 独立开源<span class="sep">|</span><span class="tech-inline">GUI-Owl-1.5、SenseVoiceSmall、Pinocchio IK、手眼标定、ArUco</span><a class="entry-link" href="https://github.com/heliang-pu/Robot-use-tablet">GitHub</a></div>
+          <div class="entry-main"><b>RoAgent：PiPER 车机 HMI 纯视觉测试智能体</b> - 独立开源<span class="sep">|</span><span class="tech-inline">MAI-Gym-9B、FlashLedger Harness、YOLO11s-seg</span><a class="entry-link" href="https://github.com/heliang-pu/Robot-use-tablet">GitHub</a></div>
           <div class="entry-time">2026</div>
         </div>
         <ul class="bullets">
-          <li><b>纯视觉闭环</b>：语音 / 文字指令（SenseVoiceSmall）驱动 PiPER 机械臂夹持 3D 打印 5 mm 弹性行程电容笔夹，全程仅靠相机看屏操控平板（无 ADB、不截屏）；腕部相机高清拍屏拉正（屏宽 1100–1300 px，支持双角度去反光），vLLM 部署 GUI-Owl-1.5（单步 <b>0.75–1.5 s</b>）规划点按、长按、滑动与打字等多步交互。</li>
-          <li><b>运动学标定</b>：基于 Pinocchio 与固件实测限位 URDF 解算正逆运动学，规划悬停平移与法向垂直下压安全轨迹（含单步限幅、速度缩放与碰撞检查）；实现棋盘格眼在手外（真机角点重投影误差 <b>0.11 px</b>、法线帧间重复性 <b>0.02°</b>）与 14 位姿眼在手上腕部标定、ArUco 实时跟踪及留一法点按误差补偿。</li>
-          <li><b>工程与排练</b>：采用端口与适配器分层架构并配依赖规则单测；交付统一网页控制台（标定、指令执行、三路录像）及无硬件离线软件排练台架，代码与 3D 打印 CAD 文件完整开源。</li>
+          <li><b>模型与 Harness</b>：单卡 4090 四合一 BF16 LoRA 微调单模型 <b>MAI-Gym-9B</b>，统一规划、批量读屏、定位与拒识四项角色（vLLM 部署，定位较早期 GUI-Owl-1.5 提速 6.5×）；自研声明式执行账本 <b>FlashLedger Harness</b>，实现控件耦合感知选择性终检与回归修复、帧/页缓存批量读屏及运动前 0 点击高危安全门控（AEB / 恢复出厂拦截）。</li>
+          <li><b>无标记与标定</b>：纯相机运行时（无 ADB / 不截屏），CPU 端 ONNX 运行 <b>YOLO11s-seg</b> 无标记平板追踪（零显存竞争）并锁定硬件曝光消除过曝；结合 Pinocchio IK、20 点 Legendre 标定与留一法误差补偿，倾斜平板留出集平均触控误差 <b>0.58 mm</b>（12 检全 &lt;1 mm），配套 3D 打印 5 mm 弹性笔夹。</li>
+          <li><b>压测与实机</b>：Stress-100 达 <b>99/100</b>（E2E 基线 83/100），零重训迁移至外部 Kestra-48 达 <b>48/48</b>，构造故障检出 <b>40/40（0 误报）</b>、对抗指令 <b>30/30</b> 零运动拦截；连续 4 天 <b>222 次实机运行</b>（796 次触控），人工分层复核估计完成率 <b>92.4%</b> / 准入 <b>81.6%</b>（0/40 读屏幻觉），配套分层单测与离线排练台架。</li>
         </ul>
       </div>
     </section>
@@ -543,7 +543,7 @@
         </tr>
         <tr>
           <td class="sk-key">传统控制与精密标定</td>
-          <td>掌握 Pinocchio / URDF 正逆运动学、关节与笛卡尔轨迹规划及速度 / 碰撞 / 固件限位安全保护；具备眼在手上 / 眼在手外手眼标定、ArUco 位姿追踪、留一法点按误差建模补偿及 CAD / 3D 打印末端工装设计能力。</td>
+          <td>掌握 Pinocchio / URDF 正逆运动学、关节与笛卡尔轨迹规划及速度 / 碰撞 / 固件限位安全保护；具备眼在手上 / 眼在手外手眼标定、YOLO11s-seg 无标记屏幕追踪、Legendre / 留一法触控误差建模补偿及 CAD / 3D 打印末端工装设计能力。</td>
         </tr>
         <tr>
           <td class="sk-key">工程栈与真机部署</td>
