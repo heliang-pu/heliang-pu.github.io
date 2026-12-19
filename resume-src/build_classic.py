@@ -73,15 +73,41 @@ def main() -> None:
     )
     parser.add_argument("--title", default="蒲贺良 - 具身智能算法工程师（VLA / WAM）简历")
     parser.add_argument("--author", default="蒲贺良")
+    parser.add_argument(
+        "--hide-phone",
+        action="store_true",
+        help="从生成的 PDF 中隐藏手机号条目（用于公开仓库站点版 PDF）",
+    )
     args = parser.parse_args()
     args.out.parent.mkdir(parents=True, exist_ok=True)
 
     src_html = args.src.resolve()
-    html_chars = body_zh_chars(src_html.read_text(encoding="utf-8"))
+    raw_html = src_html.read_text(encoding="utf-8")
+    if args.hide_phone:
+        # 移除包含手机号的 contact-item 及紧随其后的分隔点
+        raw_html = re.sub(
+            r'<span class="contact-item">[\s\S]*?18037995507[\s\S]*?</span>\s*<span class="dot">·</span>\s*',
+            "",
+            raw_html,
+        )
+    html_chars = body_zh_chars(raw_html)
 
     with tempfile.TemporaryDirectory() as tmp:
+        print_src = src_html
+        if args.hide_phone:
+            print_src = pathlib.Path(tmp) / src_html.name
+            # 保留相对资源路径（如 ../assets/portrait.jpg），改为绝对 file:// 地址
+            base_uri = src_html.parent.resolve().as_uri() + "/"
+            patched_html = re.sub(
+                r"<head>",
+                f'<head><base href="{base_uri}">',
+                raw_html,
+                count=1,
+                flags=re.I,
+            )
+            print_src.write_text(patched_html, encoding="utf-8")
         raw_pdf = pathlib.Path(tmp) / "raw.pdf"
-        print_html(src_html, raw_pdf, pathlib.Path(tmp) / "profile")
+        print_html(print_src, raw_pdf, pathlib.Path(tmp) / "profile")
         reader = PdfReader(raw_pdf)
         if len(reader.pages) != args.pages:
             sys.exit(f"{src_html.name} printed {len(reader.pages)} pages; expected exactly {args.pages} A4 page(s)")

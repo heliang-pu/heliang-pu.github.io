@@ -435,7 +435,7 @@
 
       <div class="entry">
         <div class="entry-head">
-          <div class="entry-main"><b>NeurIPS 2026 RoboSynChallenge（仿真 &amp; 真机双第一）</b> - 队长<span class="sep">|</span><span class="tech-inline">π0.5 (JAX)、Phoenix-MWA、32×A100、EmbodiChain</span></div>
+          <div class="entry-main"><b>NeurIPS 2026 RoboSynChallenge（双第一）</b> - 队长<span class="sep">|</span><span class="tech-inline">π0.5 (JAX)、Phoenix-MWA、32×A100</span><a class="entry-link" href="https://github.com/heliang-pu/RoboSynChallenge-fmc3-no1-paper">代码</a><a class="entry-link" href="https://github.com/heliang-pu/phoenix-wam-realtime-toolkit">WAM工具包</a><a class="entry-link" href="https://heliang-pu.github.io/index.html#champion-solution">视频 8:33</a></div>
           <div class="entry-time">2026</div>
         </div>
         <ul class="bullets">
@@ -487,7 +487,7 @@
 
       <div class="entry">
         <div class="entry-head">
-          <div class="entry-main"><b>π0.6 RECAP 真机自改进（松灵 PiperX 单臂）</b> - 独立负责<span class="sep">|</span><span class="tech-inline">π0.6、RECAP、Offline RL、Advantage Conditioning、异步推理</span></div>
+          <div class="entry-main"><b>π0.6 RECAP 真机自改进（松灵 PiperX 单臂）</b> - 独立负责<span class="sep">|</span><span class="tech-inline">π0.6、RECAP、Offline RL、异步推理</span><a class="entry-link" href="https://github.com/heliang-pu/lerobot-piperx">PiperX适配</a></div>
           <div class="entry-time">2026</div>
         </div>
         <ul class="bullets">
@@ -511,11 +511,11 @@
 
       <div class="entry">
         <div class="entry-head">
-          <div class="entry-main"><b>RoAgent：PiPER 车机 HMI 纯视觉测试智能体</b> - 独立开源<span class="sep">|</span><span class="tech-inline">MAI-Gym-9B、FlashLedger Harness、YOLO11s-seg</span><a class="entry-link" href="https://github.com/heliang-pu/Robot-use-tablet">GitHub</a></div>
+          <div class="entry-main"><b>RoAgent：PiPER 车机 HMI 纯视觉测试智能体</b> - 独立研发<span class="sep">|</span><span class="tech-inline">MAI-Gym-9B、FlashLedger Harness、YOLO11s-seg</span><a class="entry-link" href="https://heliang-pu.github.io/projects.html#tablet-tap">演示</a></div>
           <div class="entry-time">2026</div>
         </div>
         <ul class="bullets">
-          <li><b>模型与 Harness</b>：单卡 4090 四合一 BF16 LoRA 微调单模型 <b>MAI-Gym-9B</b>，统一规划、批量读屏、定位与拒识四项角色（vLLM 部署，定位较早期 GUI-Owl-1.5 提速 6.5×）；自研声明式执行账本 <b>FlashLedger Harness</b>，实现控件耦合感知选择性终检与回归修复、帧/页缓存批量读屏及运动前 0 点击高危安全门控（AEB / 恢复出厂拦截）。</li>
+          <li><b>模型与 Harness</b>：单卡 4090 四合一 BF16 LoRA 微调单模型 <b>MAI-Gym-9B</b>，统一规划、批量读屏、定位与拒识四项角色（vLLM 部署，较 GUI-Owl-1.5-8B LoRA 对照 11.80 s → 1.81 s，快 6.5×）；自研声明式执行账本 <b>FlashLedger Harness</b>，实现控件耦合感知选择性终检与回归修复、帧/页缓存批量读屏及运动前 0 点击高危安全门控（AEB / 恢复出厂拦截）。</li>
           <li><b>无标记与标定</b>：纯相机运行时（无 ADB / 不截屏），CPU 端 ONNX 运行 <b>YOLO11s-seg</b> 无标记平板追踪（零显存竞争）并锁定硬件曝光消除过曝；结合 Pinocchio IK、20 点 Legendre 标定与留一法误差补偿，倾斜平板留出集平均触控误差 <b>0.58 mm</b>（12 检全 &lt;1 mm），配套 3D 打印 5 mm 弹性笔夹。</li>
           <li><b>压测与实机</b>：Stress-100 达 <b>99/100</b>（E2E 基线 83/100），零重训迁移至外部 Kestra-48 达 <b>48/48</b>，构造故障检出 <b>40/40（0 误报）</b>、对抗指令 <b>30/30</b> 零运动拦截；连续 4 天 <b>222 次实机运行</b>（796 次触控），人工分层复核估计完成率 <b>92.4%</b> / 准入 <b>81.6%</b>（0/40 读屏幻觉），配套分层单测与离线排练台架。</li>
         </ul>
@@ -525,8 +525,8 @@
     <section class="sec">
       <h2 class="sec-title">技术报告与研究方法</h2>
       <ul class="bullets">
-        <li><b>Look at the Demonstrator First: Lessons from Ten Bimanual Tasks in RoboSynChallenge 2026</b> — <b>Heliang Pu</b>（第一作者）, Zhihai He, Cheng Chi, Yeyi Chen, Limeng Wang · <span class="pub-venue">NeurIPS 2026 RoboSynChallenge Technical Report</span>（已提交，2026.11）。总结冠军队在不改动策略架构前提下，通过分布偏移诊断迭代脚本专家与数据闭环的方法论。</li>
-        <li><b>VLA 短时视频记忆（SLA-MEM，无额外参数）</b>：针对操作策略缺乏历史上下文问题，在零新增参数条件下引入短时视频记忆增强时序建模，仿真十场景平均成功率相对原版 SLA 由 <b>22.0% 提升至 28.5%</b>。</li>
+        <li><b>Look at the Demonstrator First: Lessons from Ten Bimanual Tasks in RoboSynChallenge 2026</b> — <b>Heliang Pu</b>（第一作者）, Zhihai He, Cheng Chi, Yeyi Chen, Limeng Wang · <span class="pub-venue">NeurIPS 2026 RoboSynChallenge Technical Report</span>（已提交，2026.11）。总结冠军队在不改动策略架构前提下，通过分布偏移诊断迭代脚本专家与数据闭环的方法论。<a class="entry-link" href="https://heliang-pu.github.io/competition.html#methods">方法</a><a class="entry-link" href="https://github.com/heliang-pu/RoboSynChallenge-fmc3-no1-paper">代码</a><a class="entry-link" href="https://huggingface.co/puheliang/RoboSynChallenge-fmc3-no1-real">权重</a></li>
+        <li><b>VLA 短时视频记忆（SLA-MEM，无额外参数）</b>：针对操作策略缺乏历史上下文问题，在零新增参数条件下引入短时视频记忆增强时序建模，仿真十场景平均成功率相对原版 SLA 由 <b>22.0% 提升至 28.5%</b>。<a class="entry-link" href="https://github.com/heliang-pu/sla-mem">代码</a></li>
       </ul>
     </section>
 
@@ -535,7 +535,7 @@
       <table class="skill-table">
         <tr>
           <td class="sk-key">VLA 与世界动作模型</td>
-          <td>熟悉世界动作模型（Phoenix-MWA、InternW0、OpenWAM）与 VLA / 模仿学习策略（π0 / π0.5 / π0.6、ACT、Diffusion Policy、GR00T），理解 Flow Matching 与动作分块范式；具备 32×A100 分布式训练 / 后训练（DDP）、Offline RL（RECAP + Advantage Conditioning）、LoRA 微调、触觉融合、时序记忆（SLA-MEM）与长时程 VLM 规划实战经验。</td>
+          <td>熟悉世界动作模型（Phoenix-MWA、InternW0、OpenWAM）与 VLA / 模仿学习策略（π0 / π0.5 / π0.6、MAI-Gym-9B、ACT、Diffusion Policy、GR00T），理解 Flow Matching 与动作分块范式；具备 32×A100 分布式训练 / 后训练（DDP）、Offline RL（RECAP + Advantage Conditioning）、LoRA 微调、触觉融合、时序记忆（SLA-MEM）与长时程 VLM 规划实战经验。</td>
         </tr>
         <tr>
           <td class="sk-key">数据工程与仿真评测</td>
@@ -547,7 +547,7 @@
         </tr>
         <tr>
           <td class="sk-key">工程栈与真机部署</td>
-          <td>熟练使用 Python、PyTorch / JAX、Linux、Git；具备真机推理服务（vLLM）、异步推理、RTC 动作块 inpainting、多相机批处理 + BF16 加速与 DDS / RoboOS 技能调度经验；上手松灵 PiPER / PiperX、智元灵巧手、傅利叶 GR2、求之、汇川及动捕 / VR 遥操平台；CET-6，具备英文技术报告撰写能力。</td>
+          <td>熟练使用 Python、PyTorch / JAX、Linux、Git；具备真机推理服务（vLLM）、FlashLedger 执行账本 Harness、0 点击安全门控、异步推理、RTC 动作块 inpainting、多相机批处理 + BF16 加速与 DDS / RoboOS 技能调度经验；上手松灵 PiPER / PiperX、智元灵巧手、傅利叶 GR2、求之、汇川及动捕 / VR 遥操平台；CET-6，具备英文技术报告撰写能力。</td>
         </tr>
       </table>
     </section>

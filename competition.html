@@ -54,6 +54,7 @@
         <div class="pub-links">
           <a href="#solution-video" data-i18n="compTalkJump">Watch solution talk (8:33) ↓</a>
           <a href="#methods" data-i18n="compMethodsJump">Our methods ↓</a>
+          <a href="https://github.com/heliang-pu/RoboSynChallenge-fmc3-no1-paper" target="_blank" rel="noreferrer" data-i18n="compLinkCode">Code (sim &amp; real)</a>
           <a href="https://huggingface.co/puheliang/RoboSynChallenge-fmc3-no1-real" target="_blank" rel="noreferrer" data-i18n="compLinkWeights">Real-robot weights</a>
         </div>
       </div>
@@ -419,13 +420,13 @@
             <h2 data-i18n="secMethods">Methods</h2>
             <span class="section-kicker" data-i18n="methodsKicker">Summarized from the technical report we submitted</span>
           </div>
-          <p class="method-flow" data-i18n="methodsFlow">The simulation policy, with human takeovers, collected the first real-robot data; that data post-trained the world action model, whose own runs and takeovers fed the next round.</p>
+          <p class="method-flow" data-i18n="methodsFlow">Our simulation policy won #1 (808/1000, score 69.3) from 31,256 verified synthetic trajectories and, with human takeovers, collected the first real-robot data; digital-twin alignment plus 3-stage WAM post-training then won #1 in the Real-Robot Finals (156/200, score 58.5).</p>
           <div class="method-grid">
             <article class="method-card">
-              <h3 data-i18n="mSimT">Simulation: a data-driven π0.5 recipe</h3>
+              <h3 data-i18n="mSimT">Simulation #1 (808/1000, 80.8%, score 69.3): data-driven π0.5 recipe</h3>
               <ul class="plain-list">
               <li data-i18n="mSim1">One π0.5 (openpi, JAX) fine-tuned per task, predicting 50-step delta joint actions with EMA 0.99.</li>
-              <li data-i18n="mSim2">Re-ran the official scripted experts with new seeds and kept only episodes the official judge passed, doubling the expert data to about 20k episodes.</li>
+              <li data-i18n="mSim2">Re-ran the official scripted experts with new seeds and kept only judge-verified episodes, expanding the synthetic dataset to 31,256 trajectories.</li>
               <li data-i18n="mSim3">Replayed the experts with other settings (for example a higher handover point) on scenes where the policy failed, then fine-tuned with a small learning rate.</li>
               <li data-i18n="mSim4">Wider randomization: object pose ranges ×1.6, initial joint noise ×2, textures from 100 to 300, a moving top camera; the last round mixed original and wide data 1:2.</li>
               <li data-i18n="mSim5">Chose per task how many of the 50 predicted steps to execute before replanning; this mattered more than most training-side changes.</li>
@@ -433,14 +434,14 @@
               </ul>
             </article>
             <article class="method-card">
-              <h3 data-i18n="mRealT">Real robot: a world action model trained on real data</h3>
+              <h3 data-i18n="mRealT">Real-Robot Finals #1 (156/200, 78%, score 58.5): 3-stage world action model</h3>
               <ul class="plain-list">
-              <li data-i18n="mReal1">A digital twin traced the sim-to-real failure to the wrist-camera pose, so we kept the organizers' camera layout on our bench and fixed the model with real data.</li>
-              <li data-i18n="mReal2">After comparing π0.5 with three world action models, chose Phoenix-MWA (a Wan2.2-5B video expert coupled with a ~1B-parameter action expert, 32 steps per call) and post-trained it on real data only on 32 A100s.</li>
+              <li data-i18n="mReal1">A digital twin traced the sim-to-real failure to wrist-camera pose shift (7.2 cm, 20°), so we aligned camera extrinsics, object dimensions, and action pacing in sim and paired it with 3-stage post-training.</li>
+              <li data-i18n="mReal2">After comparing π0.5 with three world action models, chose Phoenix-MWA (Wan2.2-5B video + ~1B action expert, 32 steps per call) and ran 3-stage post-training on 32×A100 (~16k aligned synthetic pre-train → real + 25% synthetic co-train → per-task real FT, with state dropout and 10% top-camera masking).</li>
               <li data-i18n="mReal3">A web console runs the policy; operators take over with leader arms, and every takeover becomes training data.</li>
               <li data-i18n="mReal4">Cut the failed lead-in before each takeover, collapsed pauses over 0.5 s to one frame and dropped static tails: the main fix for stalls.</li>
               <li data-i18n="mReal5">Observation-only rules live in the policy adapter: per-task gripper clamp thresholds, masking the top camera and nudging forward when stuck, joint limits and per-step caps.</li>
-              <li data-i18n="mReal6">Action-chunk inpainting: an RTC soft mask conditions each new chunk on the unexecuted tail of the previous one. It changes inference only, needs no retraining, and smooths the seams.</li>
+              <li data-i18n="mReal6">Action-chunk inpainting: an RTC soft mask conditions each new chunk on the unexecuted tail of the previous one. Training-free and inference-only, cutting the largest chunk-join jump from 0.36 to 0.09 rad in offline replay.</li>
               </ul>
             </article>
           </div>
@@ -448,11 +449,11 @@
         </section>
     </main>
 
-    <footer class="footer">© 2026 <span data-i18n="name">Heliang Pu</span> · <span data-i18n="footerUpdated">Last updated: 2026.11</span></footer>
+    <footer class="footer">© 2026 <span data-i18n="name">Heliang Pu</span> · <span data-i18n="footerUpdated">Last updated: 2026.12</span></footer>
   </div>
   <button class="control-btn to-top" type="button" aria-label="Back to top" title="Back to top"><span aria-hidden="true">↑</span></button>
 
-  <script src="assets/i18n.js?v=74429acd"></script>
+  <script src="assets/i18n.js?v=8f2cccff"></script>
   <script src="assets/site.js?v=a5c90034"></script>
 </body>
 </html>

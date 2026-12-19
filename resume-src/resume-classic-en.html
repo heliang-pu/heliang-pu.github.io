@@ -308,12 +308,15 @@
       <b>Heliang Pu</b>, Zhihai He, Cheng Chi, Yeyi Chen, Limeng Wang.
       <span class="pub-venue">NeurIPS 2026 RoboSynChallenge Technical Report</span>, submitted (Nov 2026).
       Documents the winning data-centric recipe: measure where the policy drifts off the expert distribution, refine the scripted expert there while keeping policy architecture fixed, and pair takeover data cleaning with real-robot WAM post-training.
+      [<a href="https://github.com/heliang-pu/RoboSynChallenge-fmc3-no1-paper">Code</a>]
       [<a href="https://heliang-pu.github.io/competition.html#methods">Methods</a>]
       [<a href="https://heliang-pu.github.io/competition.html">Sim vs. real demos</a>]
+      [<a href="https://huggingface.co/puheliang/RoboSynChallenge-fmc3-no1-real">Weights</a>]
     </div>
     <div class="pub-item">
       <span class="pub-title">Parameter-Free Short-Term Video Memory for VLA Policies (SLA-MEM).</span>
       Introduced parameter-free short-term visual history to strengthen temporal conditioning on manipulation policies, raising average success across ten simulated scenes from <b>22.0% to 28.5%</b> over baseline SLA.
+      [<a href="https://github.com/heliang-pu/sla-mem">Code</a>]
     </div>
   </section>
 
@@ -322,13 +325,13 @@
 
     <div class="entry">
       <div class="entry-head">
-        <div class="entry-main"><b>ChainPlanner: Long-Horizon Planning for Frozen World Action Models</b><span class="entry-links">[<a href="https://github.com/heliang-pu/wam-long-horizon-planner">Code</a>] [<a href="https://heliang-pu.github.io/projects.html#chainplanner">Demos</a>]</span></div>
+        <div class="entry-main"><b>RoboSynChallenge 2026 · First Prize (#1 Sim &amp; Real)</b><span class="entry-links">[<a href="https://github.com/heliang-pu/RoboSynChallenge-fmc3-no1-paper">Code</a>] [<a href="https://github.com/heliang-pu/phoenix-wam-realtime-toolkit">Toolkit</a>] [<a href="https://heliang-pu.github.io/competition.html">Demos</a>] [<a href="https://heliang-pu.github.io/competition.html#methods">Methods</a>] [<a href="https://huggingface.co/puheliang/RoboSynChallenge-fmc3-no1-real">Weights</a>] [<a href="https://heliang-pu.github.io/index.html#champion-solution">Talk</a>]</span></div>
         <div class="entry-time">2026</div>
       </div>
       <ul class="bullets">
-        <li><b>Plan-Once, Track-Steps Architecture (G5)</b>: Built a 2B VLM planner (RynnBrain1.1-2B + LoRA) on top of a frozen 10-task Phoenix-MWA WAM. One planning query converts free-form or goal-only instructions into a numbered skill plan; asynchronous step queries (every 2–3 s) track completion using a one-line language memory without re-reading the original instruction, supporting arbitrary order and repeated skills.</li>
-        <li><b>Synthetic Chaining from Single-Task Data Only</b>: Synthesized 155k skill-chain samples from 5,273 single-task episodes (~42 h, 775 held-out episodes) with hard negatives; converged in ~1.5 h on 8×A100. Co-located on one GPU with Phoenix-MWA (~5 GB VRAM, 0.3–0.6 s/query).</li>
-        <li><b>Separated Offline &amp; Real-Robot Evaluation</b>: In closed-loop offline replay (G5, explicit skill names, 300 held-out chains of 2–10 skills), completed <b>260 / 300</b> chains with <b>0 / 1,500</b> wrong next-skill switches (and 62 / 73 vs. 19 / 73 for an untuned frontier model). On the real dual-arm robot, completed <b>22 of 26</b> multi-skill episodes without intervention across two planner versions (G2 + G5, up to 5 consecutive skills).</li>
+        <li><b>Data-Driven Simulation Recipe (#1 Sim: 808/1000, 80.8%, Score 69.3)</b>: Fine-tuned one π0.5 (openpi / JAX, 50-step delta joint actions, EMA 0.99) per task across ten AgileX CobotMagic bimanual tasks; expanded verified synthetic trajectories to <b>31,256</b>, resampled failure scenes, applied wide domain randomization (pose ×1.6, noise ×2, 300 textures, moving top camera), and tuned per-task execution horizons.</li>
+        <li><b>3-Stage 32×A100 WAM Post-Training (#1 Real: 156/200, 78%, Score 58.5)</b>: Used a digital twin to pinpoint wrist-camera pose shift (7.2 cm, 20°); selected Phoenix-MWA (Wan2.2-5B video + ~1B action expert) and ran 3-stage training on 32×A100 (~16k aligned synthetic pre-train → real + 25% synthetic co-train → per-task real FT, with state dropout and 10% top-camera masking).</li>
+        <li><b>Takeover Data Cleaning &amp; Execution Stabilization</b>: Trimmed failed pre-takeover lead-ins and collapsed &gt;0.5 s pauses to eliminate stalls; added observation-only adapter rules and training-free RTC soft-mask action-chunk inpainting, cutting largest chunk-join jump from <b>0.36 to 0.09 rad</b> in offline replay.</li>
       </ul>
     </div>
   </section>
@@ -346,19 +349,19 @@
 
     <div class="entry">
       <div class="entry-head">
-        <div class="entry-main"><b>RoboSynChallenge 2026 · First Prize (#1 Sim &amp; Real, Team Lead)</b><span class="entry-links">[<a href="https://heliang-pu.github.io/competition.html">Sim vs. real</a>] [<a href="https://heliang-pu.github.io/competition.html#methods">Methods</a>] [<a href="https://huggingface.co/puheliang/RoboSynChallenge-fmc3-no1-real">Weights</a>]</span></div>
+        <div class="entry-main"><b>ChainPlanner: Long-Horizon Planning for Frozen World Action Models</b><span class="entry-links">[<a href="https://github.com/heliang-pu/wam-long-horizon-planner">Code</a>] [<a href="https://heliang-pu.github.io/projects.html#chainplanner">Demos</a>]</span></div>
         <div class="entry-time">2026</div>
       </div>
       <ul class="bullets">
-        <li><b>Data-Driven Simulation Recipe (#1 Sim: 808/1000, 80.8%, Score 69.3)</b>: Fine-tuned one π0.5 (openpi / JAX, 50-step delta joint actions, EMA 0.99) per task across ten AgileX CobotMagic bimanual tasks; expanded verified synthetic trajectories to <b>31,256</b>, resampled failure scenes, applied wide domain randomization (pose ×1.6, noise ×2, 300 textures, moving top camera), and tuned per-task execution horizons.</li>
-        <li><b>3-Stage 32×A100 WAM Post-Training (#1 Real: 156/200, 78%, Score 58.5)</b>: Used a digital twin to pinpoint wrist-camera pose shift (7.2 cm, 20°); selected Phoenix-MWA (Wan2.2-5B video + ~1B action expert) and ran 3-stage training on 32×A100 (~16k aligned synthetic pre-train → real + 25% synthetic co-train → per-task real FT, with state dropout and 10% top-camera masking).</li>
-        <li><b>Takeover Data Cleaning &amp; Execution Stabilization</b>: Trimmed failed pre-takeover lead-ins and collapsed &gt;0.5 s pauses to eliminate stalls; added observation-only adapter rules and training-free RTC soft-mask action-chunk inpainting, cutting largest chunk-join jump from <b>0.36 to 0.09 rad</b> in offline replay.</li>
+        <li><b>Plan-Once, Track-Steps Architecture (G5)</b>: Built a 2B VLM planner (RynnBrain1.1-2B + LoRA) on top of a frozen 10-task Phoenix-MWA WAM. One planning query converts free-form or goal-only instructions into a numbered skill plan; asynchronous step queries (every 2–3 s) track completion using a one-line language memory without re-reading the original instruction, supporting arbitrary order and repeated skills.</li>
+        <li><b>Synthetic Chaining from Single-Task Data Only</b>: Synthesized 155k skill-chain samples from 5,273 single-task episodes (~42 h, 775 held-out episodes) with hard negatives; converged in ~1.5 h on 8×A100. Co-located on one GPU with Phoenix-MWA (~5 GB VRAM, 0.3–0.6 s/query).</li>
+        <li><b>Separated Offline &amp; Real-Robot Evaluation</b>: In closed-loop offline replay (G5, explicit skill names, 300 held-out chains of 2–10 skills), completed <b>260 / 300</b> chains with <b>0 / 1,500</b> wrong next-skill switches (and 62 / 73 vs. 19 / 73 for an untuned frontier model). On the real dual-arm robot, completed <b>22 of 26</b> multi-skill episodes without intervention across two planner versions (G2 + G5, up to 5 consecutive skills).</li>
       </ul>
     </div>
 
     <div class="entry">
       <div class="entry-head">
-        <div class="entry-main"><b>π0.6 RECAP Real-Robot Self-Improvement (AgileX PiperX Arm)</b><span class="entry-links">[<a href="https://heliang-pu.github.io/projects.html#recap">Details</a>]</span></div>
+        <div class="entry-main"><b>π0.6 RECAP Real-Robot Self-Improvement (AgileX PiperX Arm)</b><span class="entry-links">[<a href="https://github.com/heliang-pu/lerobot-piperx">PiperX LeRobot</a>] [<a href="https://heliang-pu.github.io/projects.html#recap">Details</a>]</span></div>
         <div class="entry-time">2026</div>
       </div>
       <ul class="bullets">
@@ -381,11 +384,11 @@
 
     <div class="entry">
       <div class="entry-head">
-        <div class="entry-main"><b>RoAgent: Camera-Only Car HMI Robot Testing Agent (PiPER Arm)</b><span class="entry-links">[<a href="https://github.com/heliang-pu/Robot-use-tablet">Code</a>] [<a href="https://heliang-pu.github.io/projects.html#tablet-tap">Demo</a>]</span></div>
+        <div class="entry-main"><b>RoAgent: Camera-Only Car HMI Robot Testing Agent (PiPER Arm)</b><span class="entry-links">[<a href="https://heliang-pu.github.io/projects.html#tablet-tap">Demo</a>]</span></div>
         <div class="entry-time">2026</div>
       </div>
       <ul class="bullets">
-        <li><b>Single-Model MAI-Gym-9B + FlashLedger Harness</b>: Fine-tuned one <b>MAI-Gym-9B</b> (4-in-1 BF16 LoRA on one RTX 4090) to unify planning, batched screen reading, grounding, and OOV rejection (~6.5× faster grounding than early GUI-Owl-1.5). Designed the <b>FlashLedger</b> execution-ledger harness with coupling-aware selective verification &amp; regression repair, frame/page caching, and a 0-click pre-motion safety gate (blocking AEB-off / factory reset).</li>
+        <li><b>Single-Model MAI-Gym-9B + FlashLedger Harness</b>: Fine-tuned one <b>MAI-Gym-9B</b> (4-in-1 BF16 LoRA on one RTX 4090) to unify planning, batched screen reading, grounding, and OOV rejection (11.80 s → 1.81 s, 6.5× faster grounding vs. GUI-Owl-1.5-8B LoRA baseline). Designed the <b>FlashLedger</b> execution-ledger harness with coupling-aware selective verification &amp; regression repair, frame/page caching, and a 0-click pre-motion safety gate (blocking AEB-off / factory reset).</li>
         <li><b>Tag-Free Frontend &amp; Benchmarks</b>: Camera-only runtime (no ADB) with CPU ONNX <b>YOLO11s-seg</b> tag-free screen tracking, exposure locking, Pinocchio IK, and 20-point Legendre / LOO tap compensation (<b>0.58 mm</b> held-out tap error). Achieved <b>99/100</b> on Stress-100 (vs. 83/100 E2E), <b>48/48</b> zero-retrain transfer on Kestra-48, <b>40/40</b> fault detection (0 false alarms), <b>30/30</b> zero-motion blocks, and <b>92.4%</b> audited completion (<b>81.6%</b> admission) over 4 days / <b>222 real-robot runs</b>.</li>
       </ul>
     </div>
@@ -396,7 +399,7 @@
     <table class="skill-table">
       <tr>
         <td class="sk-key">Models &amp; Post-Training</td>
-        <td>World Action Models (Phoenix-MWA, InternW0, OpenWAM), VLA &amp; Imitation Policies (π0 / π0.5 / π0.6, ACT, Diffusion Policy, GR00T), Flow Matching, Action Chunking, Offline RL (RECAP, Advantage Conditioning), LoRA, DDP (32×A100), PyTorch, JAX.</td>
+        <td>World Action Models (Phoenix-MWA, InternW0, OpenWAM), VLA &amp; Imitation Policies (π0 / π0.5 / π0.6, ACT, Diffusion Policy, GR00T), MAI-Gym-9B, Flow Matching, Action Chunking, Offline RL (RECAP, Advantage Conditioning), LoRA, DDP (32×A100), PyTorch, JAX.</td>
       </tr>
       <tr>
         <td class="sk-key">Data &amp; Simulation</td>
@@ -408,7 +411,7 @@
       </tr>
       <tr>
         <td class="sk-key">Systems &amp; Hardware</td>
-        <td>Python, Linux, Git, vLLM serving, async inference, RTC action-chunk inpainting, multi-camera batching &amp; BF16 optimization, DDS / RoboOS; AgileX PiPER / PiperX, AgiBot dexterous hand, Fourier GR2, Qiuzhi, Inovance, Manus, Xsens, Meta Quest.</td>
+        <td>Python, Linux, Git, vLLM serving, FlashLedger execution-ledger harness, 0-click safety gates, async inference, RTC action-chunk inpainting, multi-camera batching &amp; BF16 optimization, DDS / RoboOS; AgileX PiPER / PiperX, AgiBot dexterous hand, Fourier GR2, Qiuzhi, Inovance, Manus, Xsens, Meta Quest.</td>
       </tr>
     </table>
   </section>

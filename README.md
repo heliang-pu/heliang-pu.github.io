@@ -23,21 +23,33 @@ python3 -m http.server 8000
 
 ```
 index.html              # 首页（方格纸双栏卡片，首屏真机演示），静态文字是英文
-projects.html           # 全部项目详情、能力矩阵与真机平台
-competition.html        # RoboSynChallenge 十个任务：仿真与真机对照 + 比赛方法
+projects.html           # 全部项目详情（含 RoAgent / MAI-Gym-9B + FlashLedger Harness）、能力矩阵与真机平台
+competition.html        # RoboSynChallenge 双第一（仿真 808/1000、真机 156/200）：8:33 讲解视频 + 十任务对照 + 比赛方法
 heliang-pu-cv-en.pdf    # 英文 CV（PDF）
-heliang-pu-resume.pdf   # 中文简历（PDF）
-resume-src/             # 简历 HTML 源码与编译脚本
+heliang-pu-resume.pdf   # 中文简历（PDF，公开版默认 --hide-phone 不含手机号）
+resume-src/             # 简历 HTML 源码与编译脚本（支持 --hide-phone 生成公开版 PDF）
 assets/
   site.css              # 全部样式（含深色模式）
   site.js               # 主题/语言切换、滚动高亮、邮箱复制、视频播放与竞赛页任务切换
   i18n.js               # 中英文案字典（data-i18n / data-i18n-aria / data-i18n-alt 引用的键）
   projects/             # 项目图片和视频
-  competition/          # 竞赛页的视频、封面和首页小图
+  competition/          # 竞赛页的视频（含 champion-solution.mp4）、封面和首页小图
   logos/                # 真机平台 logo
   portrait.jpg          # 头像
 scripts/stamp-assets.mjs  # 给页面里的样式、脚本地址加内容哈希
 404.html  robots.txt  sitemap.xml  site.webmanifest
+```
+
+构建公开版中文简历（隐藏手机号）：
+
+```bash
+/opt/homebrew/bin/python3.11 resume-src/build_classic.py \
+  --src resume-src/resume-classic.html \
+  --out heliang-pu-resume.pdf \
+  --pages 2 \
+  --title "蒲贺良 - 具身智能算法工程师（VLA / WAM）简历" \
+  --author "蒲贺良" \
+  --hide-phone
 ```
 
 ## 改文案

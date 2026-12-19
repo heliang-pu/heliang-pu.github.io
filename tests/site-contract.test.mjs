@@ -484,12 +484,12 @@ test('favicon, footer date, and local assets are consistent', async () => {
   const favicon = tags('link').find((tag) => attr(tag, 'rel') === 'icon');
   assert.equal(attr(favicon, 'href'), '/assets/icon-192.png');
   assert.doesNotMatch(attr(favicon, 'href'), /^data:/);
-  assert.equal((`${index}\n${i18nSource}`.match(/Last updated: 2026\.11/g) ?? []).length, 2);
-  assert.equal(dictionary.zh.footerUpdated, '最后更新：2026.11');
+  assert.equal((`${index}\n${i18nSource}`.match(/Last updated: 2026\.12/g) ?? []).length, 2);
+  assert.equal(dictionary.zh.footerUpdated, '最后更新：2026.12');
   for (const page of [competitionPage, projectsPage]) {
-    assert.equal((page.match(/Last updated: 2026\.11/g) ?? []).length, 1);
+    assert.equal((page.match(/Last updated: 2026\.12/g) ?? []).length, 1);
   }
-  assert.doesNotMatch(`${pages.join('\n')}\n${i18nSource}`, /Last updated: 2026\.(?:08|10)/);
+  assert.doesNotMatch(`${pages.join('\n')}\n${i18nSource}`, /Last updated: 2026\.(?:08|10|11)/);
 
   const pageRefs = [
     ...pages.join('\n').matchAll(/\b(?:src|href|poster)="(\/?assets\/[^"#?]+|heliang-pu-(?:resume|cv-en)\.pdf)(?:\?v=[0-9a-f]+)?"/g),
@@ -539,6 +539,21 @@ test('both Chinese and English resume PDFs are at most 3 MiB', async () => {
       size <= 3 * 1024 * 1024,
       `${file} is ${size} bytes; expected at most 3 MiB`,
     );
+  }
+});
+
+test('private Robot-use-tablet links stay off the site and public code repos are linked', async () => {
+  for (const [name, source] of [['index.html', index], ['projects.html', projectsPage], ['competition.html', competitionPage], ['i18n.js', i18nSource]]) {
+    assert.doesNotMatch(source, /github\.com\/heliang-pu\/Robot-use-tablet/i, name);
+    assert.match(source, /RoboSynChallenge-fmc3-no1-paper|compLinkCode/, name);
+  }
+  assert.match(projectsPage, /https:\/\/github\.com\/heliang-pu\/phoenix-wam-realtime-toolkit/);
+  assert.match(projectsPage, /https:\/\/github\.com\/heliang-pu\/lerobot-piperx/);
+  for (const file of ['heliang-pu-resume.pdf', 'heliang-pu-cv-en.pdf']) {
+    const uris = pdfLinkTargets(await read(file, null));
+    for (const uri of uris) {
+      assert.doesNotMatch(uri, /github\.com\/heliang-pu\/Robot-use-tablet/i, `${file} links private repo`);
+    }
   }
 });
 
