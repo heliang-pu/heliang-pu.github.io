@@ -464,13 +464,13 @@ test('the homepage leads with ChainPlanner, RoboSynChallenge and RECAP with defe
   assert.match(rows[1], /data-i18n="compBadge">RoboSynChallenge 2026 · First Prize \(#1 Simulation &amp; Real-Robot\) · Team Lead/);
   assert.match(rows[1], /href="competition\.html"/);
   assert.match(rows[1], /href="competition\.html#methods"/);
-  assert.match(rows[1], /href="https:\/\/huggingface\.co\/puheliang\/RoboSynChallenge-fmc3-no1-real"/);
+  assert.match(rows[1], /href="https:\/\/huggingface\.co\/puheliang\/RoboSynChallenge-fmc3-no1-paper"/);
   const recap = rows.find((row) => row.includes('id="recap"')) ?? '';
   assert.match(recap, /<strong>≈2×<\/strong>/);
 
   const firstProject = projectsPage.match(/<article class="project-card"[^>]*>[\s\S]*?<\/article>/)?.[0] ?? '';
   assert.match(firstProject, /id="chainplanner"/);
-  assert.match(projectsPage, /id="robosyn"[\s\S]*?https:\/\/huggingface\.co\/puheliang\/RoboSynChallenge-fmc3-no1-real/);
+  assert.match(projectsPage, /id="robosyn"[\s\S]*?https:\/\/huggingface\.co\/puheliang\/RoboSynChallenge-fmc3-no1-paper/);
 });
 
 test('reduced motion and the skip link are handled', () => {
@@ -626,9 +626,9 @@ test('publications list the competition report with methods & weights, first aut
   const section = index.match(/<section class="section" id="publications">[\s\S]*?<\/section>/)?.[0] ?? '';
   const pubs = [...section.matchAll(/<article class="pub">[\s\S]*?<\/article>/g)].map((match) => match[0]);
   assert.equal(pubs.length, 1);
-  assert.match(pubs[0], /<h3>Look at the Demonstrator First: Lessons from Ten Bimanual Tasks in RoboSynChallenge 2026<\/h3>/);
+  assert.match(pubs[0], /<h3>Failure-Driven Flywheel: A RoboSynChallenge Technical Report<\/h3>/);
   assert.match(pubs[0], /href="competition\.html#methods"/);
-  assert.match(pubs[0], /href="https:\/\/huggingface\.co\/puheliang\/RoboSynChallenge-fmc3-no1-real"/);
+  assert.match(pubs[0], /href="https:\/\/huggingface\.co\/puheliang\/RoboSynChallenge-fmc3-no1-paper"/);
   for (const pub of pubs) assert.match(pub, /<p class="authors"><strong>Heliang Pu<\/strong>, /);
 
   // Papers in double-blind review stay off the site until they are accepted (the CVPR 2027 submission).
