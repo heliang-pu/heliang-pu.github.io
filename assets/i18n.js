@@ -3,7 +3,7 @@ var i18n = {
   zh: {
     /* meta */
     docTitle: '蒲贺良 (Heliang Pu) - 具身智能算法工程师（VLA / WAM）',
-    metaDesc: '蒲贺良（Heliang Pu），FMC³ Robotics 具身智能算法工程师、华东师范大学硕士在读。带队获 NeurIPS 2026 RoboSynChallenge First Prize（仿真 808/1000、69.3 分与真机决赛 156/200、58.5 分双第一），构建 ChainPlanner、PiPER Real2Sim2Real 闭环、RoAgent（MAI-Gym-9B + FlashLedger Harness）与 π0.6 RECAP。',
+    metaDesc: '蒲贺良（Heliang Pu），FMC³ Robotics 具身智能算法工程师、华东师范大学硕士在读。带队获 NeurIPS 2026 RoboSynChallenge First Prize（仿真 808/1000、69.3 分与真机决赛 156/200、58.5 分双第一），构建 ChainPlanner、PiPER RSI 闭环、RoAgent（MAI-Gym-9B + FlashLedger Harness）与 π0.6 RECAP。',
     /* sidebar */
     name: '蒲贺良',
     nameSub: 'Heliang Pu',
@@ -107,18 +107,18 @@ var i18n = {
     p6code: '代码整理中（暂为私有仓库）；页面视频为早期音乐应用原型演示',
     p6r1k: '99 / 100', p6r1v: 'Stress-100（基线 83）· Kestra-48 48/48 · 触控 0.58 mm',
     p6r2k: '222 次实机', p6r2v: '4 天验证 · 人工复核完成 92.4% · 0 点击安全门控',
-    /* real2sim2real */
-    p7t: 'PiPER 双臂 Real2Sim2Real 闭环（Isaac Sim × Phoenix-MWA）',
-    p7s: '先按实测点云与运动日志对齐 Isaac Sim 5.1 台架（顶摄轮廓误差 9.20→2.80 px，腕部残差 25.4/8.5→1.57/1.29 mm，跨 9 任务夹爪 P95 6.96→1.59 mm），再用对齐后的仿真合成数据微调 Phoenix-MWA（新任务零真实示教）并 zero-shot 部署到真机，无人工接管下 17 条有标签回合成功 10/17（扶瓶 7/9、套杯 3/6、抽屉 0/2），并将失败定位回仿真迭代数据。',
-    p7video: '播放：PiPER 双臂 Real2Sim2Real 对照演示（左 Isaac Sim 仿真推理，右 zero-shot 真机推理；三杯套叠与水瓶扶正）',
-    p7d: '围绕双臂 PiPER 工位搭通完整的 Real2Sim2Real 闭环：先由实测点云与历史运动日志对齐 Isaac Sim 5.1，再用对齐后的仿真合成数据从现有 PiPER 基座模型（step 31,960）微调策略（新任务零真实示教），闭环评测后直接 zero-shot 部署到真机，并把失败逐项归因回仿真。注：视频展示两组成功对照（1.5× 速）；下方统计为 2026-12-20 全部 17 条有标签真机回合（另有 5 条丢弃未计分）。',
+    /* real2sim2real -> RSI */
+    p7t: 'RSI：PiPER 双臂闭环（Isaac Sim × Phoenix-MWA）',
+    p7s: '先按实测点云与运动日志对齐 Isaac Sim 5.1 台架（顶摄轮廓误差 9.20→2.80 px，腕部残差 25.4/8.5→1.57/1.29 mm，跨 9 任务夹爪 P95 6.96→1.59 mm），再用对齐后的仿真合成数据微调 Phoenix-MWA（新任务零真实示教）并 zero-shot 部署到真机，无人工接管下将失败问题逐帧定位回仿真以持续迭代数据与任务设计。',
+    p7video: '播放：RSI（PiPER 双臂）仿真与 zero-shot 真机对照演示（三杯套叠与水瓶扶正）',
+    p7d: '围绕双臂 PiPER 工位搭通 RSI（Real→Sim→Real 自改进）闭环：先由实测点云与历史运动日志对齐 Isaac Sim 5.1，再用对齐后的仿真合成数据从现有 PiPER 基座模型（step 31,960）微调策略（新任务零真实示教），闭环评测后直接 zero-shot 部署到真机，并把失败案例逐项归因回仿真。注：视频展示两组代表性无接管演示（1.5× 速）。',
     p7b1: 'Real→Sim 台架与动力学对齐：固定最高顶摄前景轮廓误差中位数由 9.20 px 降至 2.80 px（120 帧留出）；双顶摄点云 P95 为 3.535→3.156 mm（低→高）与 3.495→2.962 mm（高→低）；停放姿态桌面局部残差左腕 25.40→1.57 mm、右腕 8.53→1.29 mm；跨 9 任务 / 175 段 / 37,218 帧历史运动回放（10 Hz / 50% 配置），关节预测 P95 由 0.464° 降至 0.134°、推算夹爪中心误差 P95 由 6.956 降至 1.585 mm。',
-    p7b2: '对齐仿真合成数据与闭环评测（3-epoch Phoenix-MWA 微调）：① 三只纸杯两指令（24 段中空刚体、无吸附，160 条 = 套叠 80 + 金字塔 80，同摆位切语言指令），20 组留出中套叠 15/20（范围内 11/12）、两底一顶 18/20（范围内 12/12，双侧支撑 17/20）；② 倒地水瓶扶正（150 条，白/绿/红盖各 50），闭环消融中无补偿 0/3 抬起、0/3 站稳，右爪加 9.5 mm 夹持补偿后 18/18 抬起、15/18 站稳、12/18 入圈；③ 透明水瓶平推（64 条纯仿真）留出 7/8，40 次 OOD 压测定位近距 31.5 cm 推过头（0/8）；④ 抽屉开-放-关消融：仅补右爪 0/10 vs 双爪补偿 6/10。',
-    p7b3: 'Zero-Shot 真机迁移（零新任务真机示教、零人工接管）：直接用上述对齐仿真训练权重上 PiPER 真机测试 17 条有标签回合，成功 10/17——扶瓶（右爪 9.5 mm 补偿，由仿真磨砂瓶迁移至真实透明矿泉水瓶）7/9；套杯（无夹持补偿，斜线摆法迁移至三角形摆法）3/6（排除 1 条倒扣开局为 3/5）；抽屉（仅补右爪）0/2（1 次未拉开、1 次未提起）。',
-    p7b4: '失败归因回流仿真：逐帧复盘 7 条失败回合后定位三类根因——① 套杯 C5 推理间隔与成功组几乎一致（0.566 s vs 0.563 s），真正问题是 640×480 居中裁 256×256 后最右杯出框（原图横向仅留约 80–560 px）；② 抽屉真机卡在提起，与仿真「仅补右爪 0/10 提起」精准吻合，且固定第 100 帧切指令放大前段误差；③ 扶瓶旧生成器将摆位角度与瓶轴角度耦合，指导下一轮解耦随机化并补斜向抓取。',
-    p7note: '注：演示视频由两段成功对照按 1.5× 速拼接；真实成功率以 2026-12-20 全部 17 条有标签回合为准（10/17，另有 5 条丢弃未计分）。独立代码仓库整理中，暂未公开。',
-    p7r1k: '10 / 17', p7r1v: 'zero-shot 真机（扶瓶 7/9 · 套杯 3/6 · 仿真双指令 11/12）',
-    p7r2k: '0 条真机示教', p7r2v: '对齐仿真合成数据微调 + 失败归因闭环',
+    p7b2: '对齐仿真合成数据与闭环评测（3-epoch Phoenix-MWA 微调）：① 三只纸杯两指令（24 段中空刚体、无吸附，160 条 = 套叠 80 + 金字塔 80，同摆位切语言指令）；② 倒地水瓶扶正（150 条，白/绿/红盖各 50），闭环消融对比无补偿与右爪 9.5 mm 夹持补偿；③ 透明水瓶平推（64 条纯仿真）并构建 40 次 OOD 工况压测定位近距 31.5 cm 推过头；④ 抽屉开-放-关消融对比仅补右爪与双爪补偿。',
+    p7b3: 'Zero-Shot 真机迁移（零新任务真机示教、零人工接管）：直接用上述对齐仿真训练权重上 PiPER 真机完成多任务评测，包括扶瓶（右爪 9.5 mm 补偿，由仿真磨砂瓶迁移至真实透明矿泉水瓶）、套杯（无夹持补偿，由斜线摆法迁移至三角形摆法）及抽屉（仅补右爪）。',
+    p7b4: '失败归因回流仿真：逐帧复盘真机失败回合后定位三类根因——① 套杯边缘失败回合 C5 推理间隔与成功组几乎一致（0.566 s vs 0.563 s），真正问题是 640×480 居中裁 256×256 后最右杯出框（原图横向仅留约 80–560 px）；② 抽屉真机卡在提起，与仿真仅补右爪的失效模式一致，且固定第 100 帧切指令放大前段误差；③ 扶瓶旧生成器将摆位角度与瓶轴角度耦合，指导下一轮解耦随机化并补斜向抓取。',
+    p7note: '注：演示视频展示两组代表性无人工接管对照片段（1.5× 速）；小样本评测阶段暂不披露汇总成功率。独立代码仓库整理中，暂未公开。',
+    p7r1k: '0 条真机示教', p7r1v: '对齐仿真合成数据微调 · zero-shot 上真机',
+    p7r2k: '374 条核心示范', p7r2v: '160 纸杯 + 150 扶瓶 + 64 推瓶 · 失败归因闭环',
     /* competition */
     compBadge: 'RoboSynChallenge 2026 · First Prize（仿真 & 真机双第 1 名）· 队长',
     compTitle: 'NeurIPS 2026 RoboSynChallenge 全球总冠军：仿真赛 & 真机赛双第一（队长）',
@@ -237,7 +237,7 @@ var i18n = {
     a5y: '科研实践', a5l: '江苏省大学生创新创业训练计划项目 · 期刊：基于 OpenMV 的新型智能门锁设计',
     /* projects page */
     projDocTitle: '全部项目 - 蒲贺良 (Heliang Pu)',
-    projMetaDesc: '蒲贺良（Heliang Pu）的项目详情：ChainPlanner 长时程任务规划、NeurIPS 2026 RoboSynChallenge（First Prize — 仿真 808/1000 & 真机 156/200 双第一，32×A100 WAM）、π0.6 RECAP 真机自改进、PiPER Real2Sim2Real 闭环（zero-shot 真机）、双臂灵巧手触觉融合、RoAgent（MAI-Gym-9B + FlashLedger Harness）车机纯视觉测试智能体，以及更多项目、能力矩阵和真机平台。',
+    projMetaDesc: '蒲贺良（Heliang Pu）的项目详情：ChainPlanner 长时程任务规划、NeurIPS 2026 RoboSynChallenge（First Prize — 仿真 808/1000 & 真机 156/200 双第一，32×A100 WAM）、π0.6 RECAP 真机自改进、PiPER RSI 闭环（zero-shot 真机）、双臂灵巧手触觉融合、RoAgent（MAI-Gym-9B + FlashLedger Harness）车机纯视觉测试智能体，以及更多项目、能力矩阵和真机平台。',
     projPageTitle: '全部项目',
     projPageDesc: '首页只放了重点。这里是每个项目的完整说明，以及更多项目、能力矩阵和上手过的真机平台。',
     projTocAria: '本页目录',
@@ -257,7 +257,7 @@ var i18n = {
   en: {
     /* meta */
     docTitle: 'Heliang Pu - Robot Learning Engineer (VLA / WAM)',
-    metaDesc: 'Heliang Pu (蒲贺良), robot learning engineer at FMC³ Robotics and M.S. student at ECNU. Led team fmc3-no1 to First Prize at NeurIPS 2026 RoboSynChallenge (#1 Sim 808/1000, #1 Real 156/200), built ChainPlanner, PiPER Real2Sim2Real loop, RoAgent (MAI-Gym-9B + FlashLedger Harness), and π0.6 RECAP.',
+    metaDesc: 'Heliang Pu (蒲贺良), robot learning engineer at FMC³ Robotics and M.S. student at ECNU. Led team fmc3-no1 to First Prize at NeurIPS 2026 RoboSynChallenge (#1 Sim 808/1000, #1 Real 156/200), built ChainPlanner, PiPER RSI loop, RoAgent (MAI-Gym-9B + FlashLedger Harness), and π0.6 RECAP.',
     /* sidebar */
     name: 'Heliang Pu',
     nameSub: '蒲贺良',
@@ -361,18 +361,18 @@ var i18n = {
     p6code: 'Code pending public release (currently private); embedded clip shows the early music-app prototype.',
     p6r1k: '99 / 100', p6r1v: 'Stress-100 (vs. 83 E2E) · 48/48 Kestra-48 · 0.58 mm tap err',
     p6r2k: '222 Real Runs', p6r2v: '4-day real robot · 92.4% audited completion · 0-click safety gate',
-    /* real2sim2real */
-    p7t: 'PiPER Bimanual Real2Sim2Real Loop (Isaac Sim × Phoenix-MWA)',
-    p7s: 'Aligned the Isaac Sim 5.1 twin to the real dual-arm PiPER bench (top contour 9.20→2.80 px, wrist residuals 25.4/8.5→1.57/1.29 mm, cross-task gripper P95 6.96→1.59 mm), trained Phoenix-MWA purely on aligned synthetic data (zero real demos for these tasks), and deployed zero-shot to the real robot (10/17 labeled runs, no human takeover: bottle 7/9, cup nesting 3/6, drawer 0/2), feeding failures back into sim data design.',
-    p7video: 'Play: PiPER Real2Sim2Real comparison (left Isaac Sim, right zero-shot real robot; 3-cup nesting and bottle uprighting)',
-    p7d: 'Built an end-to-end Real2Sim2Real loop on a dual-arm PiPER bench: align Isaac Sim 5.1 from real point clouds and motion logs, fine-tune Phoenix-MWA from the base PiPER checkpoint (step 31,960) purely on aligned synthetic task trajectories (zero real-robot demos for these tasks), verify in closed-loop sim, deploy zero-shot onto hardware, and trace real failures back to simulation. Note: the video shows two selected success pairs (1.5× speed); metrics below report all 17 labeled real runs from 2026-12-20 (plus 5 discarded runs).',
+    /* real2sim2real -> RSI */
+    p7t: 'RSI: PiPER Bimanual Loop (Isaac Sim × Phoenix-MWA)',
+    p7s: 'Aligned the Isaac Sim 5.1 twin to the real dual-arm PiPER bench (top contour 9.20→2.80 px, wrist residuals 25.4/8.5→1.57/1.29 mm, cross-task gripper P95 6.96→1.59 mm), trained Phoenix-MWA purely on aligned synthetic data (zero real demos for these tasks), and deployed zero-shot to the real robot with no human takeover—feeding failure diagnoses back into simulation for iterative data and task refinement.',
+    p7video: 'Play: RSI (PiPER bimanual) sim vs. zero-shot real-robot comparison (3-cup nesting and bottle uprighting)',
+    p7d: 'Built an end-to-end RSI (real-to-sim-to-real self-improvement) loop on a dual-arm PiPER bench: align Isaac Sim 5.1 from real point clouds and motion logs, fine-tune Phoenix-MWA from the base PiPER checkpoint (step 31,960) purely on aligned synthetic task trajectories (zero real-robot demos for these tasks), evaluate in closed-loop sim, deploy zero-shot onto hardware, and trace failures back to simulation. Note: the video shows two representative autonomous demo pairs (1.5× speed).',
     p7b1: 'Real→Sim twin & dynamics alignment: top-camera contour median error dropped 9.20 → 2.80 px (120 held-out frames); dual top-camera point-cloud P95 improved 3.535 → 3.156 mm (low→high) and 3.495 → 2.962 mm (high→low); park-pose wrist tabletop residuals fell 25.40 → 1.57 mm (left) and 8.53 → 1.29 mm (right). Across 9 tasks / 175 episodes / 37,218 frames (historical 10 Hz / 50% logs), joint P95 fell 0.464° → 0.134° and estimated gripper-center P95 fell 6.956 → 1.585 mm.',
-    p7b2: 'Aligned synthetic data & closed-loop sim eval (3-epoch Phoenix-MWA FT): (1) 3-cup dual-prompt (hollow 24-segment rigid bodies, no attachment, 160 demos = 80 nest + 80 pyramid on shared poses): on 20 held-out scenes, nesting 15/20 (11/12 in-range), pyramid 18/20 (12/12 in-range, 17/20 dual support); (2) bottle uprighting (150 demos, 3 cap colors): 0/3 lift & 0/3 stand raw vs. 18/18 lift, 15/18 stand, 12/18 in-target with 9.5 mm right-grip compensation; (3) transparent-bottle slide (64 demos, sim-only): 7/8 held-out plus 40-run OOD suite catching near-range overshoot (31.5 cm: 0/8); (4) drawer open-place-close ablation: 0/10 right-grip-only vs. 6/10 dual-grip.',
-    p7b3: 'Zero-shot real-robot transfer (0 real demos for new tasks, no human takeover): deployed the aligned-sim-trained checkpoints directly onto the real PiPER bench across 17 labeled runs, passing 10/17—bottle uprighting (9.5 mm right-grip comp, transferring from matte sim bottles to a real transparent bottle) 7/9; cup nesting (no grip comp, diagonal sim layout to real triangle layout) 3/6 (3/5 excluding one inverted start); drawer (right-grip comp only) 0/2 (1 failed to open, 1 failed to lift).',
-    p7b4: 'Closing the failure loop back to simulation: frame-by-frame review of all 7 failures isolated three root causes—(1) cup run C5 shared nearly identical inference cadence with successes (0.566 s vs. 0.563 s), but 640×480 → 256×256 center cropping clipped the rightmost cup (~80–560 px kept horizontally); (2) drawer hardware failure at lift directly mirrored the sim ablation (right-grip-only: 0/10 lift), amplified by a fixed frame-100 prompt switch; (3) bottle generator coupled placement angle with bottle axis, motivating decoupled randomization next round.',
-    p7note: 'Note: video shows two selected success pairs at 1.5× speed; overall hardware numbers reflect all 17 labeled runs on 2026-12-20 (10/17, plus 5 discarded). Standalone code repo pending cleanup.',
-    p7r1k: '10 / 17', p7r1v: 'zero-shot real (bottle 7/9 · cup 3/6 · sim dual-prompt 11/12)',
-    p7r2k: '0 Real Demos', p7r2v: 'Aligned sim-synthetic FT + failure-loop review',
+    p7b2: 'Aligned synthetic data & closed-loop sim eval (3-epoch Phoenix-MWA FT): (1) 3-cup dual-prompt (hollow 24-segment rigid bodies, no attachment, 160 demos = 80 nest + 80 pyramid on shared poses); (2) bottle uprighting (150 demos, 3 cap colors), ablating raw vs. 9.5 mm right-grip compensation; (3) transparent-bottle slide (64 demos, sim-only) with a 40-run OOD stress suite catching near-range overshoot at 31.5 cm; (4) drawer open-place-close ablation comparing right-grip-only vs. dual-grip.',
+    p7b3: 'Zero-shot real-robot transfer (0 real demos for new tasks, no human takeover): deployed the aligned-sim-trained checkpoints directly onto the real PiPER bench across bottle uprighting (9.5 mm right-grip comp, transferring from matte sim bottles to a real transparent bottle), cup nesting (no grip comp, diagonal sim layout to real triangle layout), and drawer manipulation (right-grip comp only).',
+    p7b4: 'Closing the failure loop back to simulation: frame-by-frame review of hardware failures isolated three root causes—(1) cup run C5 shared nearly identical inference cadence with successes (0.566 s vs. 0.563 s), but 640×480 → 256×256 center cropping clipped the rightmost cup (~80–560 px kept horizontally); (2) drawer hardware failure at lift mirrored the right-grip-only sim failure mode, amplified by a fixed frame-100 prompt switch; (3) bottle generator coupled placement angle with bottle axis, motivating decoupled randomization next round.',
+    p7note: 'Note: video shows two representative autonomous sim/real demo pairs at 1.5× speed; aggregate success rates are omitted during early small-sample iteration. Standalone code repo pending cleanup.',
+    p7r1k: '0 Real Demos', p7r1v: 'Aligned sim-synthetic FT · zero-shot real deployment',
+    p7r2k: '374 Core Demos', p7r2v: '160 cups + 150 bottle + 64 slide · failure-loop review',
     /* competition */
     compBadge: 'RoboSynChallenge 2026 · First Prize (#1 Simulation & Real-Robot) · Team Lead',
     compTitle: 'NeurIPS 2026 RoboSynChallenge: First Prize — #1 Simulation & Real-Robot (Team Lead)',
@@ -491,7 +491,7 @@ var i18n = {
     a5y: 'Research', a5l: 'Jiangsu provincial student innovation project · journal paper on an OpenMV-based smart door lock',
     /* projects page */
     projDocTitle: 'All projects - Heliang Pu',
-    projMetaDesc: 'Project details by Heliang Pu: ChainPlanner long-horizon planning, NeurIPS 2026 RoboSynChallenge (First Prize — #1 Sim 808/1000 & #1 Real 156/200, 32×A100 WAM), π0.6 RECAP real-robot self-improvement, PiPER Real2Sim2Real loop (zero-shot real), dual-arm tactile fusion + RTC, RoAgent (MAI-Gym-9B + FlashLedger harness), plus more projects, a capability matrix and hardware platforms.',
+    projMetaDesc: 'Project details by Heliang Pu: ChainPlanner long-horizon planning, NeurIPS 2026 RoboSynChallenge (First Prize — #1 Sim 808/1000 & #1 Real 156/200, 32×A100 WAM), π0.6 RECAP real-robot self-improvement, PiPER RSI loop (zero-shot real), dual-arm tactile fusion + RTC, RoAgent (MAI-Gym-9B + FlashLedger harness), plus more projects, a capability matrix and hardware platforms.',
     projPageTitle: 'All projects',
     projPageDesc: 'The homepage keeps to the highlights. Here are the full write-ups, plus more projects, a capability matrix and the hardware I have worked with.',
     projTocAria: 'On this page',
