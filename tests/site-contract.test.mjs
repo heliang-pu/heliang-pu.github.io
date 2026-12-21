@@ -237,24 +237,24 @@ test('the homepage leads with demos, projects and publications, details on other
   assert.deepEqual(projectSections, ['projects', 'more-projects', 'skills', 'platforms']);
   const projectIds = new Set([...projectsPage.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]));
   const detailLinks = [...new Set([...index.matchAll(/href="projects\.html#([^"]+)"/g)].map((match) => match[1]))];
-  assert.deepEqual(detailLinks, ['chainplanner', 'robosyn', 'recap', 'dual-arm', 'tablet-tap']);
+  assert.deepEqual(detailLinks, ['chainplanner', 'robosyn', 'recap', 'real2sim2real', 'dual-arm', 'tablet-tap']);
   for (const id of detailLinks) assert.ok(projectIds.has(id), `projects.html#${id}`);
   for (const page of [competitionPage, projectsPage]) assert.match(page, /<a class="back-link" href="\.\/#/);
 
   // The homepage only links to the clips, and the old demo wall (Release videos, demos/ pages) stays gone.
-  // Homepage videos: 4 silent hover-play clips (hero ChainPlanner 3-step, ChainPlanner 5-step,
-  // tissue-sorting, tablet-tap) plus the narrated RoboSynChallenge First Prize solution talk.
+  // Homepage videos: 5 silent hover-play clips (hero ChainPlanner 3-step, ChainPlanner 5-step,
+  // PiPER Real2Sim2Real, tissue-sorting, tablet-tap) plus the narrated RoboSynChallenge First Prize solution talk.
   const homeVideos = [...index.matchAll(/<video\b[^>]*>[\s\S]*?<\/video>/g)].map((match) => match[0]);
-  assert.equal(homeVideos.length, 5);
-  assert.equal(tags('source').length, 5);
+  assert.equal(homeVideos.length, 6);
+  assert.equal(tags('source').length, 6);
   const rowsWithVideo = [...index.matchAll(/<article class="pick[^"]*"[^>]*>[\s\S]*?<\/article>/g)]
     .map((match) => match[0])
     .filter((row) => row.includes('<video'))
     .map((row) => row.match(/data-i18n="(p\d+t)"/)?.[1]);
-  assert.deepEqual(rowsWithVideo, ['p5t', 'p1t', 'p6t']);
+  assert.deepEqual(rowsWithVideo, ['p5t', 'p7t', 'p1t', 'p6t']);
   // Silent demo clips are muted for hover preview; the narrated solution talk keeps audio on.
   const silentHomeVideos = homeVideos.filter((video) => !video.includes('champion-solution.mp4'));
-  assert.equal(silentHomeVideos.length, 4);
+  assert.equal(silentHomeVideos.length, 5);
   for (const video of silentHomeVideos) assert.match(tags('video', video)[0], /\smuted\b/);
   const talkHomeVideos = homeVideos.filter((video) => video.includes('champion-solution.mp4'));
   assert.equal(talkHomeVideos.length, 1);
@@ -338,6 +338,7 @@ test('project videos are same-origin, load on demand, and stay small', async () 
     'chainplanner-bell-three-times',
     'chainplanner-pen-tube-bell',
     'tablet-tap-demo',
+    'piper-real2sim2real',
   ];
   const seen = new Set();
   for (const page of [index, projectsPage]) {

@@ -1598,6 +1598,10 @@ html:not([lang="en"]) .lang-en {
   font-size: 0.84rem;
 }
 
+.project-card > div > .demo-note {
+  margin-top: 12px;
+}
+
 .footer {
   color: var(--muted);
   font-size: 0.84rem;
