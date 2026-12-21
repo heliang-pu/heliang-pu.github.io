@@ -142,22 +142,22 @@
   }
 
   .sec {
-    margin-top: 2.3mm;
+    margin-top: 1.75mm;
   }
 
   .sec-title {
-    font-size: 10.6pt;
+    font-size: 10.3pt;
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.22;
     letter-spacing: 0.03em;
     color: #111;
-    padding-bottom: 0.7mm;
-    margin-bottom: 1.3mm;
-    border-bottom: 1.2px solid #222;
+    padding-bottom: 0.6mm;
+    margin-bottom: 1.1mm;
+    border-bottom: 1.15px solid #222;
   }
 
   .entry + .entry {
-    margin-top: 1.8mm;
+    margin-top: 1.35mm;
   }
 
   .entry-head {
@@ -165,10 +165,10 @@
     justify-content: space-between;
     align-items: baseline;
     gap: 6px;
-    font-size: 8.75pt;
-    line-height: 1.38;
+    font-size: 8.55pt;
+    line-height: 1.34;
     color: #1c1c1c;
-    margin-bottom: 0.4mm;
+    margin-bottom: 0.35mm;
   }
 
   .entry-main {
@@ -209,14 +209,14 @@
   .bullets li {
     position: relative;
     padding-left: 9.5px;
-    font-size: 8.2pt;
-    line-height: 1.42;
+    font-size: 7.95pt;
+    line-height: 1.36;
     color: #262626;
     text-align: justify;
   }
 
   .bullets li + li {
-    margin-top: 0.5mm;
+    margin-top: 0.4mm;
   }
 
   .bullets li::before {
@@ -244,10 +244,10 @@
   }
 
   .skill-table td {
-    padding: 0.9mm 0;
+    padding: 0.7mm 0;
     vertical-align: top;
-    font-size: 8.15pt;
-    line-height: 1.42;
+    font-size: 7.95pt;
+    line-height: 1.36;
     color: #262626;
     text-align: justify;
   }
@@ -384,6 +384,16 @@
 
       <div class="entry">
         <div class="entry-head">
+          <div class="entry-main"><b>基于 RSI 的数字孪生系统（PiPER 双臂）</b> - 核心搭建<span class="sep">|</span><span class="tech-inline">Isaac Sim 5.1、Phoenix-MWA、Coding Agent 双闭环</span><a class="entry-link" href="https://heliang-pu.github.io/projects.html#real2sim2real">演示</a></div>
+          <div class="entry-time">2026</div>
+        </div>
+        <ul class="bullets">
+          <li><b>双闭环零样本</b>：构建「外循环虚实对齐 × 内循环 Coding Agent 演化」RSI 数字孪生：实测点云与 9 任务日志对齐 Isaac Sim 5.1（顶摄 <b>9.20→2.80 px</b>、腕部 <b>25.4/8.5→1.57/1.29 mm</b>、夹爪 P95 <b>6.96→1.59 mm</b>）；内循环写代码/仿真/改代码合成 <b>374 条</b>核心示范（新任务 <b>0 条真机示教</b>）微调 Phoenix-MWA，直接 zero-shot 上真机验证跨布局/材质迁移，真机日志回流定位 256×256 裁切出框、夹持不足与角度耦合，修正仿真参数与保护机制。</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
           <div class="entry-main"><b>π0.6 RECAP 真机自改进 &amp; 双臂灵巧手触觉融合</b> - 独立负责<span class="sep">|</span><span class="tech-inline">π0.6、Offline RL、LeRobot、π0.5、Tactile Encoder、RTC</span></div>
           <div class="entry-time">2026</div>
         </div>
@@ -414,7 +424,7 @@
         </tr>
         <tr>
           <td class="sk-key">数据与仿真评测</td>
-          <td>掌握遥操 / 外骨骼 / 多相机采集清洗、接管截断与 LeRobot Dataset；熟练使用 EmbodiChain、MuJoCo、Isaac Sim 开展仿真评测、数字孪生相机对齐、宽域随机化、脚本专家生成与软件排练。</td>
+          <td>掌握遥操 / 外骨骼 / 多相机采集清洗、接管截断与 LeRobot Dataset；熟练使用 Isaac Sim、EmbodiChain、MuJoCo 搭建 RSI 数字孪生双闭环（实测对齐 × Coding Agent 演化）、宽域随机化、脚本专家生成与软件排练。</td>
         </tr>
         <tr>
           <td class="sk-key">传统控制与标定</td>

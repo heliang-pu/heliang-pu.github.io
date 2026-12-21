@@ -224,6 +224,42 @@
     white-space: nowrap;
   }
 
+  .sheet-p2 .sec {
+    margin-top: 2.1mm;
+  }
+
+  .sheet-p2 .sec:first-child {
+    margin-top: 0;
+  }
+
+  .sheet-p2 .entry {
+    margin-top: 1.45mm;
+  }
+
+  .sheet-p2 .entry:first-of-type {
+    margin-top: 0;
+  }
+
+  .sheet-p2 .bullets li {
+    font-size: 8.1pt;
+    line-height: 1.31;
+    margin-top: 0.45mm;
+  }
+
+  .sheet-p2 .skill-table {
+    font-size: 8.05pt;
+    line-height: 1.31;
+  }
+
+  .sheet-p2 .skill-table td {
+    padding: 0.55mm 0;
+  }
+
+  .sheet-p2 .skill-table td.sk-key {
+    width: 36mm;
+    padding-right: 4mm;
+  }
+
   .page-foot {
     position: absolute;
     left: 13.5mm;
@@ -263,7 +299,7 @@
     <ul class="bullets">
       <li>Robot learning engineer at <b>FMC³ Robotics</b> and part-time M.S. student in Software Engineering (Embodied Robot Manipulation) at <b>East China Normal University</b>.</li>
       <li>Build, post-train, and evaluate real-robot <b>VLA and World Action Model (WAM)</b> policies across robotic arms, dexterous hands, and humanoids, focusing on learning from human corrections and composing short skills into long-horizon tasks.</li>
-      <li>Led team <b>fmc3-no1</b> to <b>First Prize</b> at the <b>NeurIPS 2026 RoboSynChallenge</b>—<b>#1 Simulation (808/1000, 80.8%, score 69.3)</b> &amp; <b>#1 Real-Robot Finals (156/200, 78%, score 58.5)</b>—post-trained a real-robot WAM on <b>32×A100</b>, built <b>ChainPlanner</b> (260/300 replay, 22/26 real), and shipped <b>RoAgent</b> (99/100 Stress-100, 0.58 mm tap error).</li>
+      <li>Led team <b>fmc3-no1</b> to <b>First Prize</b> at the <b>NeurIPS 2026 RoboSynChallenge</b>—<b>#1 Simulation (808/1000, 80.8%, score 69.3)</b> &amp; <b>#1 Real-Robot Finals (156/200, 78%, score 58.5)</b>—post-trained a real-robot WAM on <b>32×A100</b>, built <b>ChainPlanner</b> (260/300 replay, 22/26 real), an <b>RSI Digital Twin</b> (0 real demos zero-shot), and <b>RoAgent</b> (99/100 Stress-100, 0.58 mm tap error).</li>
     </ul>
   </section>
 
@@ -343,7 +379,7 @@
 </section>
 
 <!-- ==================== PAGE 2 ==================== -->
-<section class="sheet">
+<section class="sheet sheet-p2">
   <section class="sec">
     <h2 class="sec-title">Selected Projects (Continued)</h2>
 
@@ -365,9 +401,19 @@
         <div class="entry-time">2026</div>
       </div>
       <ul class="bullets">
-        <li><b>End-to-End Real-Robot Loop</b>: Owned hardware bring-up (arm, gripper, multi-camera rig, teleoperation) and collected 200 cleaned cold-start demonstrations on a fine-grained phone plug-in benchmark task.</li>
-        <li><b>Offline RL + Human Corrections</b>: Reproduced the π0.6 RECAP recipe (offline RL with advantage conditioning fusing demos, autonomous rollouts, and expert interventions); iteratively fine-tuned the value function across real-robot rounds.</li>
-        <li><b>System Outcome</b>: Relative to the 200-demo imitation-learning cold-start baseline, combining multi-round RECAP self-improvement with action chunking and async inference achieved <b>~2× benchmark throughput</b> and <b>roughly halved the failure rate</b>.</li>
+        <li><b>Cold Start &amp; Offline RL Recipe</b>: Owned arm/gripper/multi-camera bring-up and collected 200 cleaned phone plug-in demos; reproduced π0.6 RECAP (offline RL + advantage conditioning fusing demos, autonomous rollouts, and expert corrections).</li>
+        <li><b>Real-Robot Self-Improvement</b>: Iteratively fine-tuned the value function on real-robot rollouts and interventions; relative to the 200-demo baseline, pairing RECAP with action chunking and async inference achieved <b>~2× throughput</b> and <b>roughly halved failures</b>.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-main"><b>RSI-Based Digital Twin System (PiPER · Isaac Sim × Phoenix-MWA)</b><span class="entry-links">[<a href="https://heliang-pu.github.io/projects.html#real2sim2real">Demo &amp; Architecture</a>]</span></div>
+        <div class="entry-time">2026</div>
+      </div>
+      <ul class="bullets">
+        <li><b>Outer Sim–Real Alignment × Inner Coding-Agent Loop</b>: Aligned Isaac Sim 5.1 using real point clouds and 9-task / 175-episode motion logs (top contour <b>9.20→2.80 px</b>, wrist residuals <b>25.4/8.5→1.57/1.29 mm</b>, gripper P95 <b>6.96→1.59 mm</b>); iterated via Coding Agent (write → run sim → analyze failures → patch) to synthesize <b>374 core demos</b> (24-segment hollow dual-prompt cups 160, bottle uprighting 150 w/ 9.5 mm right-grip comp, transparent slide 64 + 40 OOD runs) and 3-epoch FT Phoenix-MWA from base PiPER (<b>0 real task demos</b>).</li>
+        <li><b>Zero-Shot Real Transfer &amp; Log-Driven Rebuild</b>: Deployed zero-shot onto hardware (no human takeover) across unseen layouts (diagonal → triangle) and materials (matte → transparent bottle); frame-level real-log review ruled out latency (0.566 s vs. 0.563 s), isolated 256×256 center-crop clipping, drawer lift stalls, and bottle angle coupling to patch sim params, control, and safety guards—codified as a reusable real2sim dual-loop skill.</li>
       </ul>
     </div>
 
@@ -403,7 +449,7 @@
       </tr>
       <tr>
         <td class="sk-key">Data &amp; Simulation</td>
-        <td>Teleoperation, exoskeleton &amp; multi-camera capture, takeover trajectory cleaning, LeRobot Dataset, EmbodiChain, MuJoCo, Isaac Sim, digital-twin camera alignment, domain randomization, scripted-expert synthesis, offline software rehearsal.</td>
+        <td>Teleoperation, exoskeleton &amp; multi-camera capture, takeover cleaning, LeRobot Dataset, Isaac Sim, EmbodiChain, MuJoCo, RSI dual-loop digital twin (Real2Sim alignment × Coding-Agent sim evolution), domain randomization, scripted-expert synthesis, offline software rehearsal.</td>
       </tr>
       <tr>
         <td class="sk-key">Control &amp; Calibration</td>

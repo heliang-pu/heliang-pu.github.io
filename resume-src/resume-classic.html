@@ -284,9 +284,9 @@
     text-align: left;
   }
 
-  /* 第 2 页略宽裕，给项目经历和各节更舒服的呼吸感 */
+  /* 第 2 页排布紧凑有序，容纳 4 项精选项目 + 技术报告 + 专业技能 */
   .sheet-p2 .sec {
-    margin-top: 4.2mm;
+    margin-top: 2.7mm;
   }
 
   .sheet-p2 .sec:first-child {
@@ -294,16 +294,27 @@
   }
 
   .sheet-p2 .entry + .entry {
-    margin-top: 3.2mm;
+    margin-top: 2mm;
   }
 
   .sheet-p2 .bullets li {
-    font-size: 8.75pt;
-    line-height: 1.5;
+    font-size: 8.4pt;
+    line-height: 1.41;
   }
 
   .sheet-p2 .bullets li + li {
-    margin-top: 1mm;
+    margin-top: 0.55mm;
+  }
+
+  .sheet-p2 .skill-table td {
+    padding: 1.05mm 0;
+    font-size: 8.4pt;
+    line-height: 1.42;
+  }
+
+  .sheet-p2 .skill-table td.sk-key {
+    width: 35mm;
+    padding-right: 4mm;
   }
 
   .pub-venue {
@@ -392,7 +403,7 @@
       <ul class="bullets">
         <li>华东师范大学软件工程硕士（具身机器人操作方向）在读，现任 FMC³ Robotics 具身智能算法工程师，负责 <b>VLA 与世界动作模型（WAM）</b> 从数据闭环、多卡训练 / 后训练到真机部署的全链路，覆盖机械臂、灵巧手与人形机器人平台。</li>
         <li>带队包揽 <b>NeurIPS 2026 RoboSynChallenge 仿真（808/1000，80.8%，69.3 分）与真机（156/200，78%，58.5 分）双第一（First Prize）</b>及一作报告；具备 32×A100 后训练、Offline RL（RECAP，≈2×）与时序记忆（SLA-MEM，22.0%→28.5%）经验。</li>
-        <li>兼具前沿策略研发与传统机器人工程落地能力：完成双臂触觉融合（成功率 <b>30%→70%</b>）、ChainPlanner 长时程规划（回放 <b>260/300</b>、真机 <b>22/26</b>）与车机纯视觉测试智能体（Stress-100 <b>99/100</b>、触控误差 <b>0.58 mm</b>）。</li>
+        <li>兼具前沿策略研发与传统机器人工程落地能力：完成双臂触觉融合（<b>30%→70%</b>）、ChainPlanner 长时程规划（回放 <b>260/300</b>、真机 <b>22/26</b>）、RSI 数字孪生（<b>0 真机示教</b> zero-shot 迁移）与 RoAgent（Stress-100 <b>99/100</b>、触控 <b>0.58 mm</b>）。</li>
       </ul>
     </section>
 
@@ -491,9 +502,19 @@
           <div class="entry-time">2026</div>
         </div>
         <ul class="bullets">
-          <li><b>数据冷启动</b>：完成松灵 PiperX 机械臂、夹爪、多路相机联调与遥操作示教链路搭建，以精细手机插拔为标杆任务，采集并清洗 200 条高质量 demonstration 作为冷启动数据集。</li>
-          <li><b>算法复现训</b>：完整复现 π0.6（RECAP）自改进配方，以带 advantage conditioning 的 offline RL 预训练策略，统一融合人工示教、自主 rollout 与专家干预纠错三类异构数据。</li>
-          <li><b>真机自改进</b>：部署后持续采集自主运行轨迹，记录失败案例并注入专家纠正，迭代微调 value function 优化优势估计；相对 200 条冷启动示教基线，结合动作分块与异步推理，多轮闭环后标杆任务<b>吞吐约翻倍、失败率约减半</b>。</li>
+          <li><b>冷启动与复现</b>：完成松灵 PiperX 机械臂、夹爪与多路相机遥操作联调，以精细手机插拔为标杆采集清洗 200 条冷启动示教；完整复现 π0.6（RECAP）带 advantage conditioning 的 offline RL 配方，统一融合示教、自主 rollout 与专家纠错。</li>
+          <li><b>真机闭环提升</b>：持续采集自主轨迹、注入专家纠正并迭代微调 value function；相对 200 条冷启动示教基线，联合动作分块与异步推理，多轮闭环后标杆任务<b>吞吐约翻倍、失败率约减半</b>。</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-main"><b>基于 RSI 的数字孪生系统（PiPER 双臂）</b> - 核心搭建<span class="sep">|</span><span class="tech-inline">Isaac Sim 5.1、Phoenix-MWA、Coding Agent 双闭环</span><a class="entry-link" href="https://heliang-pu.github.io/projects.html#real2sim2real">演示与架构</a></div>
+          <div class="entry-time">2026</div>
+        </div>
+        <ul class="bullets">
+          <li><b>外对齐与内演化</b>：搭建「外循环虚实对齐 × 内循环 Coding Agent 演化」双闭环，用实测点云与跨 9 任务 / 175 段日志将 Isaac Sim 5.1 对齐至毫米/亚度级（顶摄轮廓 <b>9.20→2.80 px</b>、腕部残差 <b>25.4/8.5→1.57/1.29 mm</b>、夹爪 P95 <b>6.96→1.59 mm</b>）；内循环由 Coding Agent 写代码→仿真执行→分析失败→改代码合成 <b>374 条</b>核心示范（24 段中空刚体三杯双指令 160 条、扶瓶 150 条配 9.5 mm 右爪补偿、透明推瓶 64 条及 40 次 OOD 压测），基于 PiPER 基座微调 Phoenix-MWA（新任务 <b>0 条真机示教</b>）。</li>
+          <li><b>零样本迁移回流</b>：直接 zero-shot 上真机（无人工接管），实现跨布局（斜线→三角）与跨材质（磨砂瓶→透明瓶）迁移；逐帧复盘真机日志排除延迟主因（0.566 s vs 0.563 s），精准定位 256×256 居中裁切出框、抽屉提起受阻与扶瓶角度耦合，回流修正仿真参数、控制程序与保护机制，沉淀为可复用 real2sim 双闭环 Skill。</li>
         </ul>
       </div>
 
@@ -503,9 +524,8 @@
           <div class="entry-time">2026</div>
         </div>
         <ul class="bullets">
-          <li><b>适配层沉淀</b>：基于 LeRobot 从零搭建机械臂 + 带触觉感知智元灵巧手的双臂协作平台，独立完成 teleoperation、data collection、inference、replay 四大模块硬件封装，沉淀可复用机器人适配层。</li>
-          <li><b>多策略对比</b>：采集双臂协同抓取与精细操作数据，依次完成 ACT、Diffusion Policy 与 π0.5 策略训练与真机部署对比，系统评估动作稳定性与泛化表现。</li>
-          <li><b>触觉与实时</b>：在 π0.5 中引入 tactile encoder 融合多通道触觉反馈，并联合 RTC 异步推理降低延迟与提升双臂时序一致性，使双臂精细操作整体成功率由 <b>30% 提升至 70%</b>。</li>
+          <li><b>平台与多策略</b>：基于 LeRobot 从零搭建机械臂 + 触觉智元灵巧手双臂平台，封装遥操 / 采集 / 推理 / 回放可复用适配层；采集双臂精细操作数据并对比 ACT、Diffusion Policy 与 π0.5 真机部署表现。</li>
+          <li><b>触觉与实时控制</b>：在 π0.5 中引入 tactile encoder 融合多通道触觉反馈，联合 RTC 异步推理降低延迟并提升双臂时序一致性，使双臂精细操作整体成功率由 <b>30% 提升至 70%</b>。</li>
         </ul>
       </div>
 
@@ -539,7 +559,7 @@
         </tr>
         <tr>
           <td class="sk-key">数据工程与仿真评测</td>
-          <td>掌握遥操作 / 外骨骼 / 多相机数据采集、清洗、接管失败段截断、Replay 与 LeRobot Dataset 规范；熟练使用 EmbodiChain、MuJoCo、Isaac Sim 开展仿真评测、数字孪生相机对齐、宽域随机化、脚本专家数据生成与离线软件全流程排练。</td>
+          <td>掌握遥操作 / 外骨骼 / 多相机数据采集、清洗、接管失败段截断、Replay 与 LeRobot Dataset 规范；熟练使用 Isaac Sim、EmbodiChain、MuJoCo 搭建 RSI 数字孪生双闭环（实测视觉/动力学对齐 × Coding Agent 内循环演化）、宽域随机化、脚本专家数据生成与离线软件排练。</td>
         </tr>
         <tr>
           <td class="sk-key">传统控制与精密标定</td>
