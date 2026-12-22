@@ -237,24 +237,24 @@ test('the homepage leads with demos, projects and publications, details on other
   assert.deepEqual(projectSections, ['projects', 'more-projects', 'skills', 'platforms']);
   const projectIds = new Set([...projectsPage.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]));
   const detailLinks = [...new Set([...index.matchAll(/href="projects\.html#([^"]+)"/g)].map((match) => match[1]))];
-  assert.deepEqual(detailLinks, ['chainplanner', 'robosyn', 'recap', 'real2sim2real', 'dual-arm', 'tablet-tap']);
+  assert.deepEqual(detailLinks, ['chainplanner', 'robosyn', 'recap', 'real2sim2real', 'dual-arm', 'tablet-tap', 'piper-coffee']);
   for (const id of detailLinks) assert.ok(projectIds.has(id), `projects.html#${id}`);
   for (const page of [competitionPage, projectsPage]) assert.match(page, /<a class="back-link" href="\.\/#/);
 
   // The homepage only links to the clips, and the old demo wall (Release videos, demos/ pages) stays gone.
-  // Homepage videos: 5 silent hover-play clips (hero ChainPlanner 3-step, ChainPlanner 5-step,
-  // PiPER Real2Sim2Real, tissue-sorting, tablet-tap) plus the narrated RoboSynChallenge First Prize solution talk.
+  // Homepage videos: 6 silent hover-play clips (hero ChainPlanner 3-step, ChainPlanner 5-step,
+  // PiPER Real2Sim2Real, tissue-sorting, tablet-tap, PiPER Coffee) plus the narrated RoboSynChallenge First Prize solution talk.
   const homeVideos = [...index.matchAll(/<video\b[^>]*>[\s\S]*?<\/video>/g)].map((match) => match[0]);
-  assert.equal(homeVideos.length, 6);
-  assert.equal(tags('source').length, 6);
+  assert.equal(homeVideos.length, 7);
+  assert.equal(tags('source').length, 7);
   const rowsWithVideo = [...index.matchAll(/<article class="pick[^"]*"[^>]*>[\s\S]*?<\/article>/g)]
     .map((match) => match[0])
     .filter((row) => row.includes('<video'))
     .map((row) => row.match(/data-i18n="(p\d+t)"/)?.[1]);
-  assert.deepEqual(rowsWithVideo, ['p5t', 'p7t', 'p1t', 'p6t']);
+  assert.deepEqual(rowsWithVideo, ['p5t', 'p7t', 'p1t', 'p6t', 'p8t']);
   // Silent demo clips are muted for hover preview; the narrated solution talk keeps audio on.
   const silentHomeVideos = homeVideos.filter((video) => !video.includes('champion-solution.mp4'));
-  assert.equal(silentHomeVideos.length, 5);
+  assert.equal(silentHomeVideos.length, 6);
   for (const video of silentHomeVideos) assert.match(tags('video', video)[0], /\smuted\b/);
   const talkHomeVideos = homeVideos.filter((video) => video.includes('champion-solution.mp4'));
   assert.equal(talkHomeVideos.length, 1);
@@ -339,6 +339,7 @@ test('project videos are same-origin, load on demand, and stay small', async () 
     'chainplanner-pen-tube-bell',
     'tablet-tap-demo',
     'piper-real2sim2real',
+    'piper-coffee',
   ];
   const seen = new Set();
   for (const page of [index, projectsPage]) {
