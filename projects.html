@@ -144,7 +144,7 @@
                 <li data-i18n="p0b1">Simulation track #1 (808/1000, 80.8%, score 69.3): fine-tuned one π0.5 per task (openpi / JAX); expanded verified scripted-expert trajectories to 31,256, replayed failure scenes with adjusted experts, applied wide domain randomization (pose ×1.6, noise ×2, 300 textures, moving top camera), and tuned per-task execution horizons.</li>
                 <li data-i18n="p0b2">Real-robot finals #1 (156/200, 78%, score 58.5): used a digital twin to pinpoint wrist-camera pose shift (7.2 cm, 20°), then ran 3-stage post-training of Phoenix-MWA (Wan2.2-5B video + ~1B action expert) on 32×A100 (~16k aligned synthetic pre-train → real + 25% synthetic co-train → per-task real FT, with state dropout and 10% top-camera masking).</li>
                 <li data-i18n="p0b3">Takeover data pipeline &amp; execution rules: built a web console for checkpoint evaluation, leader-arm takeover and tablet control; found that failed pre-takeover lead-ins and pauses over 0.5 s taught the policy to stall, fixed it by trimming failed segments and collapsing pauses, and added observation-only adapter rules plus training-free RTC soft-mask action-chunk inpainting (cutting largest join jump from 0.36 to 0.09 rad).</li>
-                <li data-i18n="p0b4">Evaluation packaging &amp; technical report: packaged all ten tasks for one-command sim/real evaluation and wrote (first author) the winning team's technical report.</li>
+                <li data-i18n="p0b4">Evaluation packaging &amp; paper: packaged all ten tasks for one-command sim/real evaluation and authored (first author) the winning team’s "Failure-Driven Flywheel" paper.</li>
               </ul>
               <p class="item-links"><a href="competition.html#solution-video" data-i18n="compTalkLink">Solution video (8:33)</a><span class="sep">/</span><a href="competition.html" data-i18n="compLinkTasks">ten tasks, sim vs. real</a><span class="sep">/</span><a href="competition.html#methods" data-i18n="compMethodsLink">Methods</a><span class="sep">/</span><a href="https://github.com/heliang-pu/RoboSynChallenge-fmc3-no1-paper" target="_blank" rel="noreferrer" data-i18n="compLinkCode">Code (sim &amp; real)</a><span class="sep">/</span><a href="https://github.com/heliang-pu/phoenix-wam-realtime-toolkit" target="_blank" rel="noreferrer" data-i18n="compLinkWamToolkit">WAM Toolkit</a><span class="sep">/</span><a href="https://huggingface.co/puheliang/RoboSynChallenge-fmc3-no1-paper" target="_blank" rel="noreferrer" data-i18n="compLinkWeights">Weights (sim &amp; real)</a></p>
             </div>
@@ -465,7 +465,7 @@
   </div>
   <button class="control-btn to-top" type="button" aria-label="Back to top" title="Back to top"><span aria-hidden="true">↑</span></button>
 
-  <script src="assets/i18n.js?v=b54ba994"></script>
+  <script src="assets/i18n.js?v=95bf87c3"></script>
   <script src="assets/site.js?v=a5c90034"></script>
 </body>
 </html>
