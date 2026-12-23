@@ -339,6 +339,7 @@ test('project videos are same-origin, load on demand, and stay small', async () 
     'chainplanner-pen-tube-bell',
     'tablet-tap-demo',
     'piper-real2sim2real',
+    'rsi-camera-calib',
     'piper-coffee',
   ];
   const seen = new Set();

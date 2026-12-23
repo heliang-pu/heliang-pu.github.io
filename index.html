@@ -324,12 +324,12 @@
           </article>
 
           <article class="pick" id="real2sim2real" data-hover-play>
-            <video class="pick-shot pick-video" controls muted preload="none" playsinline width="1280" height="720" poster="assets/projects/piper-real2sim2real.webp" aria-label="Play: RSI-based digital twin system (PiPER bimanual) sim vs. zero-shot real-robot comparison (3-cup nesting and bottle uprighting)" data-i18n-aria="p7video">
+            <video class="pick-shot pick-video" controls muted preload="none" playsinline width="1280" height="720" poster="assets/projects/piper-real2sim2real.webp" aria-label="Play: RSI-based digital twin system (PiPER bimanual) 4-part demo (3-cup nesting &amp; bottle uprighting zero-shot transfer, 1:1 bench digital twin, and 3-camera optical calibration)" data-i18n-aria="p7video">
               <source src="assets/projects/piper-real2sim2real.mp4" type="video/mp4">
             </video>
             <div class="pick-body">
               <h3 data-i18n="p7t">RSI-Based Digital Twin System (PiPER · Isaac Sim × Phoenix-MWA)</h3>
-              <p data-i18n="p7s">Built a nested dual-loop RSI digital twin system on a dual-arm PiPER bench to eliminate real-robot demo collection for new tasks: the outer loop aligns Isaac Sim 5.1 via real point clouds and 9-task motion logs (top contour 9.20→2.80 px, wrist residuals 25.4/8.5→1.57/1.29 mm, gripper P95 6.96→1.59 mm); the inner loop iterates via Coding Agent (write code → run sim → analyze failures → patch code) to synthesize aligned task data (0 real demos) and fine-tune Phoenix-MWA; policies deploy zero-shot onto hardware across unseen layouts (diagonal → triangle) and materials (matte → transparent bottle), then real-log analysis updates simulation parameters, controllers, and safety guards for the next cycle.</p>
+              <p data-i18n="p7s">Built a nested dual-loop RSI digital twin system on a dual-arm PiPER bench to eliminate real-robot demo collection for new tasks: the outer loop aligns Isaac Sim 5.1 via real point clouds, 1:1 optical camera matching, and 9-task motion logs (top contour 9.20→2.80 px, wrist residuals 25.4/8.5→1.57/1.29 mm, gripper P95 6.96→1.59 mm); the inner loop iterates via Coding Agent (write code → run sim → analyze failures → patch code) to synthesize aligned task data (0 real demos) and fine-tune Phoenix-MWA; policies deploy zero-shot onto hardware across unseen layouts (diagonal → triangle) and materials (matte → transparent bottle), then real-log analysis updates simulation parameters, controllers, and safety guards for the next cycle.</p>
               <div class="pick-foot">
                 <span class="pick-result"><strong data-i18n="p7r1k">0 Real Demos</strong><span data-i18n="p7r1v">Outer sim–real alignment × inner Coding-Agent loop → zero-shot real</span></span>
                 <span class="pick-actions">
@@ -502,7 +502,7 @@
   </div>
   <button class="control-btn to-top" type="button" aria-label="Back to top" title="Back to top"><span aria-hidden="true">↑</span></button>
 
-  <script src="assets/i18n.js?v=c01608f6"></script>
+  <script src="assets/i18n.js?v=effbd7a6"></script>
   <script src="assets/site.js?v=a5c90034"></script>
 </body>
 </html>
