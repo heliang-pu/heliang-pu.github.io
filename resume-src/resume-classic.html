@@ -284,9 +284,9 @@
     text-align: left;
   }
 
-  /* 第 2 页排布紧凑有序，容纳 4 项精选项目 + 技术报告 + 专业技能 */
+  /* 第 2 页排布紧凑有序，容纳 5 项精选项目 + 论文与方法 + 专业技能 */
   .sheet-p2 .sec {
-    margin-top: 2.7mm;
+    margin-top: 2.0mm;
   }
 
   .sheet-p2 .sec:first-child {
@@ -294,22 +294,22 @@
   }
 
   .sheet-p2 .entry + .entry {
-    margin-top: 2mm;
+    margin-top: 1.45mm;
   }
 
   .sheet-p2 .bullets li {
-    font-size: 8.4pt;
-    line-height: 1.41;
+    font-size: 8.05pt;
+    line-height: 1.35;
   }
 
   .sheet-p2 .bullets li + li {
-    margin-top: 0.55mm;
+    margin-top: 0.42mm;
   }
 
   .sheet-p2 .skill-table td {
-    padding: 1.05mm 0;
-    font-size: 8.4pt;
-    line-height: 1.42;
+    padding: 0.72mm 0;
+    font-size: 8.05pt;
+    line-height: 1.36;
   }
 
   .sheet-p2 .skill-table td.sk-key {
@@ -540,6 +540,17 @@
           <li><b>压测与实机</b>：Stress-100 达 <b>99/100</b>（E2E 基线 83/100），零重训迁移至外部 Kestra-48 达 <b>48/48</b>，构造故障检出 <b>40/40（0 误报）</b>、对抗指令 <b>30/30</b> 零运动拦截；连续 4 天 <b>222 次实机运行</b>（796 次触控），人工分层复核估计完成率 <b>92.4%</b> / 准入 <b>81.6%</b>（0/40 读屏幻觉），配套分层单测与离线排练台架。</li>
         </ul>
       </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-main"><b>PiPER 双臂一键做咖啡系统（纯 CPU 规划 × 3D 孪生）</b> - 独立研发<span class="sep">|</span><span class="tech-inline">Pinocchio IK、YOLO11s-seg、SIFT、Three.js</span><a class="entry-link" href="https://heliang-pu.github.io/projects.html#piper-coffee">演示</a></div>
+          <div class="entry-time">2026</div>
+        </div>
+        <ul class="bullets">
+          <li><b>感知与避障规划</b>：无 GPU、无遥操、无策略模型：双顶摄 D435 + CPU <b>YOLO11s-seg</b>（~50 ms/帧）加权圆拟合定位杯口 3D 轴线（拒抓无深度玻璃杯）；SIFT + Cauchy 最小二乘解算咖啡机位移（<b>±3 cm / ±3°</b>、双相机 2.5 mm 交叉防碰偏，实测杯口对准 <b>2 mm</b>）；Pinocchio IK + URDF/CAD 网格与点云每 <b>5 mm</b> 整臂避障，锁俯角防泼洒（空杯 18 cm/s → 满杯 6 cm/s，实测最小间隙杯 11 mm / 手指 19 mm）。</li>
+          <li><b>双通道监控与孪生</b>：指示灯（3 s 常亮避 ~40 s 冲洗、红灯即停）+ 咖啡流蓝色通道双判出杯，冷启动 <b>2 分 25 秒</b>一键全自动出杯；只读 SocketCAN 驱动 <b>25 Hz Three.js 3D 数字孪生</b>，配独立子进程 SIGINT 原地锁姿急停、0.3 rad 防卡阻中止与「演练」点云回放（14 个无硬件单测）。</li>
+        </ul>
+      </div>
     </section>
 
     <section class="sec">
@@ -563,11 +574,11 @@
         </tr>
         <tr>
           <td class="sk-key">传统控制与精密标定</td>
-          <td>掌握 Pinocchio / URDF 正逆运动学、关节与笛卡尔轨迹规划及速度 / 碰撞 / 固件限位安全保护；具备眼在手上 / 眼在手外手眼标定、YOLO11s-seg 无标记屏幕追踪、Legendre / 留一法触控误差建模补偿及 CAD / 3D 打印末端工装设计能力。</td>
+          <td>掌握 Pinocchio / URDF 正逆运动学、minimum-jerk 轨迹规划、5 mm 点云整臂避障（cKDTree）与速度 / 碰撞 / 固件限位保护；具备手眼标定、YOLO11s-seg 无标记追踪、SIFT + Cauchy 位移跟踪、Legendre / 留一法触控补偿及 CAD / 3D 打印工装设计能力。</td>
         </tr>
         <tr>
           <td class="sk-key">工程栈与真机部署</td>
-          <td>熟练使用 Python、PyTorch / JAX、Linux、Git；具备真机推理服务（vLLM）、FlashLedger 执行账本 Harness、0 点击安全门控、异步推理、RTC 动作块 inpainting、多相机批处理 + BF16 加速与 DDS / RoboOS 技能调度经验；上手松灵 PiPER / PiperX、智元灵巧手、傅利叶 GR2、求之、汇川及动捕 / VR 遥操平台；CET-6，具备英文论文撰写能力。</td>
+          <td>熟练使用 Python、PyTorch / JAX、Linux、Git；具备 vLLM 服务、FlashLedger Harness、0 点击安全门控、SocketCAN / Three.js 3D 数字孪生、异步推理、RTC 动作块 inpainting、多相机批处理 + BF16 加速与 DDS / RoboOS 调度经验；上手松灵 PiPER / PiperX、智元灵巧手、傅利叶 GR2、求之、汇川及动捕 / VR 遥操；CET-6，具备英文论文撰写能力。</td>
         </tr>
       </table>
     </section>

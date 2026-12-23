@@ -209,14 +209,14 @@
   .bullets li {
     position: relative;
     padding-left: 9.5px;
-    font-size: 7.95pt;
-    line-height: 1.36;
+    font-size: 7.7pt;
+    line-height: 1.32;
     color: #262626;
     text-align: justify;
   }
 
   .bullets li + li {
-    margin-top: 0.4mm;
+    margin-top: 0.32mm;
   }
 
   .bullets li::before {
@@ -244,10 +244,10 @@
   }
 
   .skill-table td {
-    padding: 0.7mm 0;
+    padding: 0.52mm 0;
     vertical-align: top;
-    font-size: 7.95pt;
-    line-height: 1.36;
+    font-size: 7.7pt;
+    line-height: 1.32;
     color: #262626;
     text-align: justify;
   }
@@ -413,6 +413,16 @@
           <li><b>时序记忆法</b>：提出无额外参数的 VLA 短时视频记忆机制（SLA-MEM），仿真十场景平均成功率相对原版 SLA 由 <b>22.0% 提升至 28.5%</b>。</li>
         </ul>
       </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-main"><b>PiPER 双臂一键做咖啡系统（纯 CPU 规划 × 3D 孪生）</b> - 独立研发<span class="sep">|</span><span class="tech-inline">Pinocchio IK、YOLO11s-seg、SIFT、Three.js</span><a class="entry-link" href="https://heliang-pu.github.io/projects.html#piper-coffee">演示</a></div>
+          <div class="entry-time">2026</div>
+        </div>
+        <ul class="bullets">
+          <li><b>零模型全自动</b>：纯 CPU 无遥操系统：双顶摄 D435 + <b>YOLO11s-seg</b> 加权圆拟合定位纸杯 + SIFT / Cauchy 追踪咖啡机位移（<b>±3 cm / ±3°</b>，杯口对准 <b>2 mm</b>）；Pinocchio IK + URDF/点云每 <b>5 mm</b> 整臂避障、锁俯角防洒（18→6 cm/s）；指示灯 + 咖啡流双判与只读 SocketCAN <b>25 Hz 3D 数字孪生</b>（SIGINT 锁姿急停 / 演练回放），冷启动 <b>2 分 25 秒</b>全自动出杯。</li>
+        </ul>
+      </div>
     </section>
 
     <section class="sec">
@@ -428,11 +438,11 @@
         </tr>
         <tr>
           <td class="sk-key">传统控制与标定</td>
-          <td>掌握 Pinocchio / URDF 正逆运动学、轨迹规划与速度 / 碰撞 / 固件限位安全保护；具备眼在手上 / 手外手眼标定、YOLO11s-seg 无标记追踪、Legendre / 留一法触控误差补偿及 CAD / 3D 打印末端工装设计能力。</td>
+          <td>掌握 Pinocchio / URDF 正逆运动学、5 mm 点云整臂避障（cKDTree）与安全保护；具备手眼标定、YOLO11s-seg 追踪、SIFT + Cauchy 位移跟踪、Legendre / LOO 触控补偿及 CAD / 3D 打印工装能力。</td>
         </tr>
         <tr>
           <td class="sk-key">工程栈与真机部署</td>
-          <td>熟练使用 Python、PyTorch / JAX、Linux、Git；具备 vLLM 推理服务、FlashLedger Harness、0 点击安全门控、异步推理、RTC 动作块 inpainting、多相机批处理 + BF16 加速与 DDS / RoboOS 调度经验；上手松灵 PiPER / PiperX、智元灵巧手、傅利叶 GR2、求之、汇川及动捕 / VR 遥操硬件；CET-6。</td>
+          <td>熟练使用 Python、PyTorch / JAX、Linux、Git；具备 vLLM 服务、FlashLedger Harness、0 点击门控、SocketCAN / Three.js 3D 孪生、异步推理、RTC inpainting、BF16 批处理与 DDS / RoboOS 经验；上手 PiPER / PiperX、智元灵巧手、傅利叶 GR2、求之、汇川及动捕 / VR 遥操；CET-6。</td>
         </tr>
       </table>
     </section>

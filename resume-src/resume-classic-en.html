@@ -225,7 +225,7 @@
   }
 
   .sheet-p2 .sec {
-    margin-top: 2.1mm;
+    margin-top: 1.75mm;
   }
 
   .sheet-p2 .sec:first-child {
@@ -233,7 +233,7 @@
   }
 
   .sheet-p2 .entry {
-    margin-top: 1.45mm;
+    margin-top: 1.15mm;
   }
 
   .sheet-p2 .entry:first-of-type {
@@ -241,18 +241,18 @@
   }
 
   .sheet-p2 .bullets li {
-    font-size: 8.1pt;
-    line-height: 1.31;
-    margin-top: 0.45mm;
+    font-size: 7.75pt;
+    line-height: 1.27;
+    margin-top: 0.35mm;
   }
 
   .sheet-p2 .skill-table {
-    font-size: 8.05pt;
-    line-height: 1.31;
+    font-size: 7.75pt;
+    line-height: 1.27;
   }
 
   .sheet-p2 .skill-table td {
-    padding: 0.55mm 0;
+    padding: 0.42mm 0;
   }
 
   .sheet-p2 .skill-table td.sk-key {
@@ -438,6 +438,17 @@
         <li><b>Tag-Free Frontend &amp; Benchmarks</b>: Camera-only runtime (no ADB) with CPU ONNX <b>YOLO11s-seg</b> tag-free screen tracking, exposure locking, Pinocchio IK, and 20-point Legendre / LOO tap compensation (<b>0.58 mm</b> held-out tap error). Achieved <b>99/100</b> on Stress-100 (vs. 83/100 E2E), <b>48/48</b> zero-retrain transfer on Kestra-48, <b>40/40</b> fault detection (0 false alarms), <b>30/30</b> zero-motion blocks, and <b>92.4%</b> audited completion (<b>81.6%</b> admission) over 4 days / <b>222 real-robot runs</b>.</li>
       </ul>
     </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-main"><b>PiPER Dual-Arm Autonomous Coffee Maker (CPU Vision Planning × Live 3D Twin)</b><span class="entry-links">[<a href="https://heliang-pu.github.io/projects.html#piper-coffee">Demo</a>]</span></div>
+        <div class="entry-time">2026</div>
+      </div>
+      <ul class="bullets">
+        <li><b>CPU-Only Perception &amp; 5 mm Whole-Arm Planning</b>: Zero-teleop, zero-policy system on dual PiPER arms + De'Longhi coffee maker: dual D435 + CPU <b>YOLO11s-seg</b> (~50 ms/frame) with rim-circle fitting for 3D cup pose (rejecting depthless glass); SIFT + Cauchy LSQ machine-drift tracking (<b>±3 cm / ±3°</b>, 2.5 mm cross-camera check, <b>2 mm</b> spout alignment); Pinocchio IK + <b>5 mm</b> URDF/CAD vs. point-cloud collision checks (min clearances: 11 mm cup, 19 mm fingers) with fixed-pitch spill-free carry (18 → 6 cm/s).</li>
+        <li><b>Dual-Channel Monitoring &amp; 25 Hz 3D Twin</b>: Combined panel-lamp monitoring (3 s steady clearing ~40 s rinse; red-alarm halt) with blue-channel spout coffee-stream verification—serving a cold-start cup in <b>2 min 25 s</b>; passive SocketCAN listener drives a <b>25 Hz Three.js 3D twin</b> alongside pre-warmed isolated move subprocesses, SIGINT hold-in-place E-stop, 0.3 rad lag abort, dry-run point-cloud replays, and 14 hardware-free test modules.</li>
+      </ul>
+    </div>
   </section>
 
   <section class="sec">
@@ -453,11 +464,11 @@
       </tr>
       <tr>
         <td class="sk-key">Control &amp; Calibration</td>
-        <td>Pinocchio / URDF forward &amp; inverse kinematics, joint &amp; Cartesian trajectory planning, safety &amp; firmware limits, eye-in-hand / eye-to-hand calibration, tag-free YOLO11s-seg tracking, Legendre / LOO tap-error compensation, parametric CAD / 3D-printed tooling.</td>
+        <td>Pinocchio / URDF kinematics, minimum-jerk trajectories, 5 mm whole-arm point-cloud collision checks (cKDTree), safety limits, hand-eye calibration, tag-free YOLO11s-seg tracking, SIFT + Cauchy drift estimation, Legendre / LOO tap compensation, CAD / 3D-printed tooling.</td>
       </tr>
       <tr>
         <td class="sk-key">Systems &amp; Hardware</td>
-        <td>Python, Linux, Git, vLLM serving, FlashLedger execution-ledger harness, 0-click safety gates, async inference, RTC action-chunk inpainting, multi-camera batching &amp; BF16 optimization, DDS / RoboOS; AgileX PiPER / PiperX, AgiBot dexterous hand, Fourier GR2, Qiuzhi, Inovance, Manus, Xsens, Meta Quest.</td>
+        <td>Python, Linux, Git, vLLM serving, FlashLedger harness, 0-click safety gates, SocketCAN / Three.js 3D digital twin, async inference, RTC inpainting, BF16 batching, DDS / RoboOS; AgileX PiPER / PiperX, AgiBot dexterous hand, Fourier GR2, Qiuzhi, Inovance, Manus, Xsens, Meta Quest.</td>
       </tr>
     </table>
   </section>
