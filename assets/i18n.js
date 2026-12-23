@@ -221,7 +221,7 @@ var i18n = {
     cap8t: 'AI 辅助工程开发', cap8d: '结合 Cursor、Claude Code、Codex 提升机器人接口适配、数据脚本开发、训练调参与实验迭代效率。',
     /* publications, skills & awards */
     secPubs: '论文',
-    pub2venue: 'NeurIPS 2026 RoboSynChallenge · First Prize 冠军方案（2026 年 12 月）',
+    pub2venue: 'NeurIPS 2026 Competition Track · RoboSynChallenge（First Prize · 悉尼现场 Workshop 口头报告，2026 年 12 月）',
     pub2note: '第一作者。NeurIPS 2026 竞赛赛道仿真与真机双第一冠军方案：将策略失败归因至数据、表征与执行三层，以 LLM 辅助诊断驱动「评估 → 归因 → 改最早可解层 → 重合成与续训」飞轮；一套闭环打通仿真 VLA（π0.5，808/1000、69.3 分；1.6× 宽域 77.1% vs. 46.7%）与真机 WAM（Phoenix-MWA 三阶段对齐训练，156/200、58.5 分），并给出 44 个真机失败回合的逐局分析。',
     pub2methods: '阅读方法摘要 →',
     secSkillRows: '专业技能',
@@ -488,7 +488,7 @@ var i18n = {
     cap8t: 'AI-Assisted Engineering', cap8d: 'Leveraging Cursor, Claude Code, Codex to boost efficiency in robot interface adaptation, data script development, training tuning, and experiment iteration.',
     /* publications, skills & awards */
     secPubs: 'Publications',
-    pub2venue: 'NeurIPS 2026 RoboSynChallenge · First Prize (Dec 2026)',
+    pub2venue: 'NeurIPS 2026 Competition Track · RoboSynChallenge (First Prize · Workshop Oral, Sydney, Dec 2026)',
     pub2note: 'First author. Winning solution for our dual-#1 First Prize entry (fmc3-no1) in the NeurIPS 2026 Competition Track: traces policy failures across data, representation, and execution layers, running one LLM-assisted failure-driven flywheel for both held-out simulation (π0.5 VLA, 808/1000, score 69.3; 77.1% vs. 46.7% under 1.6× wider scenes) and the real-robot finals (3-stage aligned Phoenix-MWA WAM, 156/200, score 58.5), with a full 44-failure real-robot breakdown.',
     pub2methods: 'Read methods summary →',
     secSkillRows: 'Skills',
