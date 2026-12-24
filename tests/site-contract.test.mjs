@@ -237,7 +237,7 @@ test('the homepage leads with demos, projects and publications, details on other
   assert.deepEqual(projectSections, ['projects', 'more-projects', 'skills', 'platforms']);
   const projectIds = new Set([...projectsPage.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]));
   const detailLinks = [...new Set([...index.matchAll(/href="projects\.html#([^"]+)"/g)].map((match) => match[1]))];
-  assert.deepEqual(detailLinks, ['chainplanner', 'robosyn', 'recap', 'real2sim2real', 'dual-arm', 'tablet-tap', 'piper-coffee']);
+  assert.deepEqual(detailLinks, ['chainplanner', 'robosyn', 'recap', 'real2sim2real', 'phoenix-jepa', 'dual-arm', 'tablet-tap', 'piper-coffee']);
   for (const id of detailLinks) assert.ok(projectIds.has(id), `projects.html#${id}`);
   for (const page of [competitionPage, projectsPage]) assert.match(page, /<a class="back-link" href="\.\/#/);
 
@@ -425,7 +425,7 @@ test('project screenshots are static, lazy, and described', () => {
     ...tags('img', projectsPage).filter((tag) => attr(tag, 'class') === 'project-shot'),
     ...tags('img').filter((tag) => attr(tag, 'class') === 'pick-shot'),
   ];
-  assert.equal(shots.length, 5);
+  assert.equal(shots.length, 7);
   for (const shot of shots) {
     assert.match(attr(shot, 'src'), /^assets\/(?:projects|competition)\/[a-z0-9-]+\.webp$/);
     assert.equal(attr(shot, 'loading'), 'lazy');

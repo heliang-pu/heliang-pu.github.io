@@ -269,6 +269,50 @@
             </figure>
           </article>
 
+          <article class="project-card" id="phoenix-jepa">
+            <div>
+              <h3 data-i18n="p9t">PiPER-Phoenix-JEPA: 20M Lightweight Frozen-Vision Policy &amp; Self-Calibration</h3>
+              <p class="desc" data-i18n="p9d">Designed a fast, lightweight manipulation policy for the dual-arm PiPER bench: keeping the pretrained Phoenix visual encoder completely frozen, a ~20M See–Think–Act network maps three RGB views, joint states, and a text prompt directly to a 32-step (3.2 s) action chunk in one forward pass—no iterative denoising. Inference takes 16.6 ms on a single RTX 4090 (35× faster than Phoenix-MWA’s 0.58 s), using zero simulation ground truth during both training and deployment.</p>
+              <ul class="plain-list">
+                <li data-i18n="p9b1">Zero-GT metric geometry &amp; 20M single-forward backbone (16.6 ms): projects overhead patches into table-plane metric (x, y) coordinates and ray-casts wrist-camera patches onto target height via forward kinematics so all three views and gripper poses share one physical frame. Replaces all simulator object labels with gripper-opening self-inference (within 0.1–0.2 mm of sim truth on cups) and supervises commanded gripper openings instead of squeezed readings—eliminating manual gripper compensation.</li>
+                <li data-i18n="p9b2">Asymmetric JEPA branch &amp; geometry-aware augmentations (training-only): applies random camera-pose and lighting jitter to half of inputs while predicting unperturbed future visual latents at 0.8 / 1.6 / 3.2 s (supporting frozen patch targets or VISReg + SADL scene vectors). Combines per-object scatter (--displace/--turn), empty/carrying recovery nudges (--nudge/--sway), wrist decoy cups (--decoys), appearance/background swaps (--looks/--swap), and first-frame (--recall) + grasp-history (--grasps) memory—all auxiliary heads are discarded at deployment for zero runtime overhead.</li>
+                <li data-i18n="p9b3">Single-shot blind-exam benchmarks (Isaac Sim 5.1, 4 tasks, zero gripper comp): trained solely on 395 synthetic demos across cup nesting, cup pyramid, bottle uprighting, and drawer opening, achieving 119/120 (99.2%) on official layouts. On unseen single-shot blind exam layouts with manual-level calibration noise (top ≤5 mm/0.5°, wrist ≤3 mm/0.5°) at the real-station camera pose, joint_own / eef_own reach 114/120 (95.0%) and real-video co-trained joint_real reaches 116/120 (96.7%), plus 53/54 (98.1%) on wide-offset layouts—outperforming Phoenix-MWA and DINO/Roll-JEPA.</li>
+                <li data-i18n="p9b4">Online arm-silhouette camera self-calibration (selfcal) &amp; view likening (--likened): estimates overhead camera extrinsics directly from the robot arm silhouette and joint angles at runtime (no training or fiducial tags), then warps live views into the training camera pose (&lt; 3 ms/frame). When all three cameras shift unannounced (top 15 mm / 2°, wrists 4 mm / 2°), cup nesting drops from 15/16 to 3/16; enabling online self-calibration restores it to 16/16 (pyramid 8/8), matching ground-truth recalibration.</li>
+              </ul>
+              <p class="demo-note" data-i18n="p9note">Note: closed-loop scores are measured in Isaac Sim 5.1 with zero gripper compensation, including single-shot blind exam suites and shifted-camera recovery; offline real-video scoring (10 episodes) and real-image self-calibration checks are verified, with physical closed-loop deployment ongoing.</p>
+            </div>
+            <div class="project-side">
+              <img class="project-shot" src="assets/projects/phoenix-jepa-cover.webp" alt="PiPER-Phoenix-JEPA 20M lightweight policy: 4-task closed-loop benchmarks and real-station camera pose likening overview" data-i18n-alt="p9img" width="1280" height="720" loading="lazy" decoding="async">
+              <div class="tech-row">
+                <span class="tech red">20M Policy</span>
+                <span class="tech green">Frozen Phoenix Vision</span>
+                <span class="tech">JEPA / VISReg+SADL</span>
+                <span class="tech green">Zero Sim GT</span>
+                <span class="tech">Metric PE</span>
+                <span class="tech">Online Self-Cal</span>
+              </div>
+              <div class="result-strip">
+                <div class="result">
+                  <strong data-i18n="p9r1k">116 / 120</strong>
+                  <span data-i18n="p9r1v">96.7% 4-task blind exam (119/120 official) · zero grip comp · zero GT</span>
+                </div>
+                <div class="result">
+                  <strong data-i18n="p9r2k">16.6 ms (35×)</strong>
+                  <span data-i18n="p9r2v">20M single-forward · self-cal recovers shifted cups 3/16 → 16/16</span>
+                </div>
+              </div>
+            </div>
+            <figure class="project-figure">
+              <img class="lang-zh" src="assets/projects/phoenix-jepa-arch-zh.webp" alt="PiPER-Phoenix-JEPA 架构总览图" width="1560" height="900" loading="lazy" decoding="async">
+              <img class="lang-en" src="assets/projects/phoenix-jepa-arch-en.webp" alt="PiPER-Phoenix-JEPA architecture overview" width="1560" height="900" loading="lazy" decoding="async">
+              <figcaption data-i18n="p9fig">Architecture overview: at deployment the frozen Phoenix encoder feeds a ~20M single-forward policy (16.6 ms for 3.2 s actions) with optional arm-silhouette self-calibration and view likening; the dashed blue zero-GT JEPA and geometry-augmentation branches run during training only.</figcaption>
+            </figure>
+            <figure class="project-figure figure-media">
+              <img src="assets/projects/phoenix-jepa-likened.webp" alt="Real-robot station camera views (left) vs. views reprojected to the training camera pose via --likened (right)" data-i18n-alt="p9likeAlt" width="1458" height="1046" loading="lazy" decoding="async">
+              <figcaption data-i18n="p9likeFig">Real-robot view likening (--likened): raw overhead and right-wrist camera frames on the physical bench (left) vs. reprojected frames aligned to the training camera pose (right), removing cross-station camera shift without retraining (&lt; 3 ms/frame).</figcaption>
+            </figure>
+          </article>
+
           <article class="project-card" id="dual-arm">
             <div>
               <h3 data-i18n="p1t">Robotic Arm + AgiBot Dexterous Hand Dual-Arm Collaboration</h3>
@@ -515,7 +559,7 @@
   </div>
   <button class="control-btn to-top" type="button" aria-label="Back to top" title="Back to top"><span aria-hidden="true">↑</span></button>
 
-  <script src="assets/i18n.js?v=765f964b"></script>
+  <script src="assets/i18n.js?v=aea1574c"></script>
   <script src="assets/site.js?v=a5c90034"></script>
 </body>
 </html>
