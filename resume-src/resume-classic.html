@@ -284,37 +284,58 @@
     text-align: left;
   }
 
-  /* 第 2 页排布紧凑有序，容纳 5 项精选项目 + 论文与方法 + 专业技能 */
+  /* 第 2 页排布紧凑有序，容纳 6 项精选项目 + 论文与方法 + 专业技能 */
+  .sheet-p2 {
+    padding: 9.2mm 13.5mm 10.5mm;
+  }
+
   .sheet-p2 .sec {
-    margin-top: 2.0mm;
+    margin-top: 1.75mm;
   }
 
   .sheet-p2 .sec:first-child {
     margin-top: 0;
   }
 
+  .sheet-p2 .sec-title {
+    font-size: 10.8pt;
+    padding-bottom: 0.7mm;
+    margin-bottom: 1.25mm;
+  }
+
   .sheet-p2 .entry + .entry {
-    margin-top: 1.45mm;
+    margin-top: 1.2mm;
+  }
+
+  .sheet-p2 .entry-head {
+    font-size: 8.75pt;
+    line-height: 1.32;
+    margin-bottom: 0.35mm;
+  }
+
+  .sheet-p2 .entry-main .tech-inline,
+  .sheet-p2 .entry-time {
+    font-size: 8.2pt;
   }
 
   .sheet-p2 .bullets li {
-    font-size: 8.05pt;
-    line-height: 1.35;
+    font-size: 7.72pt;
+    line-height: 1.31;
   }
 
   .sheet-p2 .bullets li + li {
-    margin-top: 0.42mm;
+    margin-top: 0.32mm;
   }
 
   .sheet-p2 .skill-table td {
-    padding: 0.72mm 0;
-    font-size: 8.05pt;
-    line-height: 1.36;
+    padding: 0.55mm 0;
+    font-size: 7.72pt;
+    line-height: 1.31;
   }
 
   .sheet-p2 .skill-table td.sk-key {
-    width: 35mm;
-    padding-right: 4mm;
+    width: 34mm;
+    padding-right: 3.5mm;
   }
 
   .pub-venue {
@@ -403,7 +424,7 @@
       <ul class="bullets">
         <li>华东师范大学软件工程硕士（具身机器人操作方向）在读，现任 FMC³ Robotics 具身智能算法工程师，负责 <b>VLA 与世界动作模型（WAM）</b> 从数据闭环、多卡训练 / 后训练到真机部署的全链路，覆盖机械臂、灵巧手与人形机器人平台。</li>
         <li>带队包揽 <b>NeurIPS 2026 Competition Track · RoboSynChallenge 仿真（808/1000，69.3 分）与真机（156/200，58.5 分）双第一（First Prize）</b>并赴悉尼作 Workshop Oral；具备 32×A100 后训练、Offline RL（RECAP，≈2×）与时序记忆（SLA-MEM）经验。</li>
-        <li>兼具前沿策略研发与传统机器人工程落地能力：完成双臂触觉融合（<b>30%→70%</b>）、ChainPlanner 长时程规划（回放 <b>260/300</b>、真机 <b>22/26</b>）、RSI 数字孪生（<b>0 真机示教</b> zero-shot 迁移）与 RoAgent（Stress-100 <b>99/100</b>、触控 <b>0.58 mm</b>）。</li>
+        <li>兼具前沿策略研发与传统机器人工程落地能力：完成双臂触觉融合（<b>30%→70%</b>）、ChainPlanner 长时程规划（回放 <b>260/300</b>、真机 <b>22/26</b>）、RSI 数字孪生（<b>0 真机示教</b>）、<b>Phoenix-JEPA</b> 轻量策略（20M、<b>16.6 ms</b>、盲测 <b>116/120</b>）与 RoAgent（Stress-100 <b>99/100</b>、触控 <b>0.58 mm</b>）。</li>
       </ul>
     </section>
 
@@ -513,8 +534,19 @@
           <div class="entry-time">2026</div>
         </div>
         <ul class="bullets">
-          <li><b>外对齐与内演化</b>：搭建「外循环虚实对齐 × 内循环 Coding Agent 演化」双闭环，用实测点云与跨 9 任务 / 175 段日志将 Isaac Sim 5.1 对齐至毫米/亚度级（顶摄轮廓 <b>9.20→2.80 px</b>、腕部残差 <b>25.4/8.5→1.57/1.29 mm</b>、夹爪 P95 <b>6.96→1.59 mm</b>）；内循环由 Coding Agent 写代码→仿真执行→分析失败→改代码合成 <b>374 条</b>核心示范（24 段中空刚体三杯双指令 160 条、扶瓶 150 条配 9.5 mm 右爪补偿、透明推瓶 64 条及 40 次 OOD 压测），基于 PiPER 基座微调 Phoenix-MWA（新任务 <b>0 条真机示教</b>）。</li>
-          <li><b>零样本迁移回流</b>：直接 zero-shot 上真机（无人工接管），实现跨布局（斜线→三角）与跨材质（磨砂瓶→透明瓶）迁移；逐帧复盘真机日志排除延迟主因（0.566 s vs 0.563 s），精准定位 256×256 居中裁切出框、抽屉提起受阻与扶瓶角度耦合，回流修正仿真参数、控制程序与保护机制，沉淀为可复用 real2sim 双闭环 Skill。</li>
+          <li><b>外对齐与内演化</b>：搭建「外循环虚实对齐 × 内循环 Coding Agent 演化」双闭环，用实测点云与跨 9 任务 / 175 段日志将 Isaac Sim 5.1 对齐至毫米/亚度级（顶摄轮廓 <b>9.20→2.80 px</b>、腕部残差 <b>25.4/8.5→1.57/1.29 mm</b>、夹爪 P95 <b>6.96→1.59 mm</b>）；内循环由 Coding Agent 写代码→仿真执行→分析失败→改代码合成 <b>374 条</b>核心示范（三杯双指令 160、扶瓶 150、透明推瓶 64 + 40 次 OOD 压测），微调 Phoenix-MWA（新任务 <b>0 条真机示教</b>）。</li>
+          <li><b>零样本迁移回流</b>：直接 zero-shot 上真机验证跨布局（斜线→三角）与跨材质（磨砂瓶→透明瓶）迁移；逐帧复盘日志排除延迟主因（0.566 s vs 0.563 s），精准定位 256×256 居中裁切出框、抽屉提起受阻与扶瓶角度耦合，回流修正仿真参数、控制程序与保护机制，沉淀为可复用 real2sim 双闭环 Skill。</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-main"><b>PiPER-Phoenix-JEPA：冻结视觉轻量策略（20M）</b> - 独立研发<span class="sep">|</span><span class="tech-inline">冻结编码器、JEPA / VISReg+SADL、自校准</span><a class="entry-link" href="https://github.com/heliang-pu/PiPER-Phoenix-JEPA">GitHub</a></div>
+          <div class="entry-time">2026</div>
+        </div>
+        <ul class="bullets">
+          <li><b>零真值轻架构</b>：冻结 Phoenix 预训练编码器，仅训练 <b>~20M 参数</b>策略，单次前向直出 3.2 s 动作不做去噪（单卡 4090 仅 <b>16.6 ms</b>，较同卡 Phoenix 0.58 s <b>快 35×</b>；4,000 步训练约 15 min）；训练全程<b>零仿真真值</b>（由夹爪开合反推物体位置），融合顶摄/腕部桌面米制投影、JEPA 未来特征预测（支持 VISReg+SADL）、纠偏增广与开局/抓放记忆。</li>
+          <li><b>盲测与自校准</b>：在 Isaac Sim 5.1 四任务（套杯 / 金字塔 / 扶瓶 / 拉抽屉，<b>零夹爪补偿</b>）上，正式布局达 <b>119/120（99.2%）</b>；带手工级标定误差与真机机位的单次全新盲测 exam 中 joint_own / eef_own 达 <b>114/120（95.0%）</b>、混入真机录像的 joint_real 达 <b>116/120（96.7%）</b>，选型大偏移布局达 <b>53/54（98.1%）</b>，显著领先同数据 Phoenix 与 DINO/Roll-JEPA；自研手臂轮廓在线相机自校准（selfcal），三路相机挪偏未告知时套杯从 <b>3/16 拉回 16/16（金字塔 8/8）</b>。</li>
         </ul>
       </div>
 
@@ -524,8 +556,7 @@
           <div class="entry-time">2026</div>
         </div>
         <ul class="bullets">
-          <li><b>平台与多策略</b>：基于 LeRobot 从零搭建机械臂 + 触觉智元灵巧手双臂平台，封装遥操 / 采集 / 推理 / 回放可复用适配层；采集双臂精细操作数据并对比 ACT、Diffusion Policy 与 π0.5 真机部署表现。</li>
-          <li><b>触觉与实时控制</b>：在 π0.5 中引入 tactile encoder 融合多通道触觉反馈，联合 RTC 异步推理降低延迟并提升双臂时序一致性，使双臂精细操作整体成功率由 <b>30% 提升至 70%</b>。</li>
+          <li><b>平台与触觉实时</b>：基于 LeRobot 从零搭建机械臂 + 触觉智元灵巧手双臂适配层（遥操 / 采集 / 推理 / 回放），对比 ACT、Diffusion Policy 与 π0.5 真机部署；在 π0.5 中引入 tactile encoder 融合多通道触觉反馈并联合 RTC 异步推理，使双臂精细操作整体成功率由 <b>30% 提升至 70%</b>。</li>
         </ul>
       </div>
 
@@ -535,9 +566,8 @@
           <div class="entry-time">2026</div>
         </div>
         <ul class="bullets">
-          <li><b>模型与 Harness</b>：单卡 4090 四合一 BF16 LoRA 微调单模型 <b>MAI-Gym-9B</b>，统一规划、批量读屏、定位与拒识四项角色（vLLM 部署，较 GUI-Owl-1.5-8B LoRA 对照 11.80 s → 1.81 s，快 6.5×）；自研声明式执行账本 <b>FlashLedger Harness</b>，实现控件耦合感知选择性终检与回归修复、帧/页缓存批量读屏及运动前 0 点击高危安全门控（AEB / 恢复出厂拦截）。</li>
-          <li><b>无标记与标定</b>：纯相机运行时（无 ADB / 不截屏），CPU 端 ONNX 运行 <b>YOLO11s-seg</b> 无标记平板追踪（零显存竞争）并锁定硬件曝光消除过曝；结合 Pinocchio IK、20 点 Legendre 标定与留一法误差补偿，倾斜平板留出集平均触控误差 <b>0.58 mm</b>（12 检全 &lt;1 mm），配套 3D 打印 5 mm 弹性笔夹。</li>
-          <li><b>压测与实机</b>：Stress-100 达 <b>99/100</b>（E2E 基线 83/100），零重训迁移至外部 Kestra-48 达 <b>48/48</b>，构造故障检出 <b>40/40（0 误报）</b>、对抗指令 <b>30/30</b> 零运动拦截；连续 4 天 <b>222 次实机运行</b>（796 次触控），人工分层复核估计完成率 <b>92.4%</b> / 准入 <b>81.6%</b>（0/40 读屏幻觉），配套分层单测与离线排练台架。</li>
+          <li><b>模型与 Harness</b>：单卡 4090 四合一 BF16 LoRA 微调 <b>MAI-Gym-9B</b> 统一规划、批量读屏、定位与拒识（vLLM 部署，较 GUI-Owl-1.5-8B LoRA 11.80 s → 1.81 s，<b>快 6.5×</b>）；自研声明式执行账本 <b>FlashLedger Harness</b>（耦合回归修复、帧/页缓存、运动前 0 点击高危拦截），配合 CPU 端 <b>YOLO11s-seg</b> 无标记追踪、锁曝光及 Pinocchio IK / 20 点 Legendre 留一补偿，留出触控误差 <b>0.58 mm</b>。</li>
+          <li><b>压测与实机</b>：Stress-100 达 <b>99/100</b>（基线 83/100），零重训迁移 Kestra-48 达 <b>48/48</b>，构造故障检出 <b>40/40（0 误报）</b>、对抗指令 <b>30/30</b> 零运动拦截；4 天 <b>222 次实机运行</b>（796 次触控），人工复核完成率 <b>92.4%</b> / 准入 <b>81.6%</b>（0/40 读屏幻觉）。</li>
         </ul>
       </div>
 
@@ -566,7 +596,7 @@
       <table class="skill-table">
         <tr>
           <td class="sk-key">VLA 与世界动作模型</td>
-          <td>熟悉世界动作模型（Phoenix-MWA、InternW0、OpenWAM）与 VLA / 模仿学习策略（π0 / π0.5 / π0.6、MAI-Gym-9B、ACT、Diffusion Policy、GR00T），理解 Flow Matching 与动作分块范式；具备 32×A100 分布式训练 / 后训练（DDP）、Offline RL（RECAP + Advantage Conditioning）、LoRA 微调、触觉融合、时序记忆（SLA-MEM）与长时程 VLM 规划实战经验。</td>
+          <td>熟悉世界动作模型（Phoenix-MWA、Phoenix-JEPA、InternW0、OpenWAM）与 VLA / 模仿学习策略（π0 / π0.5 / π0.6、MAI-Gym-9B、ACT、Diffusion Policy、GR00T），理解 Flow Matching、JEPA（VISReg+SADL）与动作分块范式；具备 32×A100 分布式后训练（DDP）、Offline RL（RECAP）、LoRA 微调、触觉融合、时序记忆（SLA-MEM）与长时程 VLM 规划经验。</td>
         </tr>
         <tr>
           <td class="sk-key">数据工程与仿真评测</td>
@@ -574,7 +604,7 @@
         </tr>
         <tr>
           <td class="sk-key">传统控制与精密标定</td>
-          <td>掌握 Pinocchio / URDF 正逆运动学、minimum-jerk 轨迹规划、5 mm 点云整臂避障（cKDTree）与速度 / 碰撞 / 固件限位保护；具备手眼标定、YOLO11s-seg 无标记追踪、SIFT + Cauchy 位移跟踪、Legendre / 留一法触控补偿及 CAD / 3D 打印工装设计能力。</td>
+          <td>掌握 Pinocchio / URDF 正逆运动学、minimum-jerk 轨迹规划、5 mm 点云整臂避障（cKDTree）与安全限位保护；具备手眼标定、手臂轮廓在线相机自校准（selfcal）、YOLO11s-seg 无标记追踪、SIFT + Cauchy 位移跟踪、Legendre / 留一法触控补偿及 CAD / 3D 打印工装能力。</td>
         </tr>
         <tr>
           <td class="sk-key">工程栈与真机部署</td>

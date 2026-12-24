@@ -41,7 +41,7 @@
     position: relative;
     width: 210mm;
     height: 297mm;
-    padding: 9mm 13mm 9mm;
+    padding: 8mm 12.5mm 8mm;
     overflow: hidden;
     background: #fff;
   }
@@ -142,22 +142,22 @@
   }
 
   .sec {
-    margin-top: 1.75mm;
+    margin-top: 1.45mm;
   }
 
   .sec-title {
-    font-size: 10.3pt;
+    font-size: 10pt;
     font-weight: 700;
-    line-height: 1.22;
+    line-height: 1.2;
     letter-spacing: 0.03em;
     color: #111;
-    padding-bottom: 0.6mm;
-    margin-bottom: 1.1mm;
+    padding-bottom: 0.5mm;
+    margin-bottom: 0.9mm;
     border-bottom: 1.15px solid #222;
   }
 
   .entry + .entry {
-    margin-top: 1.35mm;
+    margin-top: 1.1mm;
   }
 
   .entry-head {
@@ -165,10 +165,10 @@
     justify-content: space-between;
     align-items: baseline;
     gap: 6px;
-    font-size: 8.55pt;
-    line-height: 1.34;
+    font-size: 8.35pt;
+    line-height: 1.28;
     color: #1c1c1c;
-    margin-bottom: 0.35mm;
+    margin-bottom: 0.25mm;
   }
 
   .entry-main {
@@ -209,14 +209,14 @@
   .bullets li {
     position: relative;
     padding-left: 9.5px;
-    font-size: 7.7pt;
-    line-height: 1.32;
+    font-size: 7.45pt;
+    line-height: 1.27;
     color: #262626;
     text-align: justify;
   }
 
   .bullets li + li {
-    margin-top: 0.32mm;
+    margin-top: 0.24mm;
   }
 
   .bullets li::before {
@@ -244,10 +244,10 @@
   }
 
   .skill-table td {
-    padding: 0.52mm 0;
+    padding: 0.42mm 0;
     vertical-align: top;
-    font-size: 7.7pt;
-    line-height: 1.32;
+    font-size: 7.45pt;
+    line-height: 1.27;
     color: #262626;
     text-align: justify;
   }
@@ -388,7 +388,17 @@
           <div class="entry-time">2026</div>
         </div>
         <ul class="bullets">
-          <li><b>双闭环零样本</b>：构建「外循环虚实对齐 × 内循环 Coding Agent 演化」RSI 数字孪生：实测点云与 9 任务日志对齐 Isaac Sim 5.1（顶摄 <b>9.20→2.80 px</b>、腕部 <b>25.4/8.5→1.57/1.29 mm</b>、夹爪 P95 <b>6.96→1.59 mm</b>）；内循环写代码/仿真/改代码合成 <b>374 条</b>核心示范（新任务 <b>0 条真机示教</b>）微调 Phoenix-MWA，直接 zero-shot 上真机验证跨布局/材质迁移，真机日志回流定位 256×256 裁切出框、夹持不足与角度耦合，修正仿真参数与保护机制。</li>
+          <li><b>双闭环零样本</b>：构建「外循环虚实对齐 × 内循环 Coding Agent 演化」RSI 数字孪生：实测点云与 9 任务日志对齐 Isaac Sim 5.1（顶摄 <b>9.20→2.80 px</b>、腕部 <b>25.4/8.5→1.57/1.29 mm</b>、夹爪 P95 <b>6.96→1.59 mm</b>）；内循环写代码/仿真/改代码合成 <b>374 条</b>核心示范（新任务 <b>0 条真机示教</b>）微调 Phoenix-MWA，直接 zero-shot 上真机验证跨布局/材质迁移，日志回流修正 256×256 裁切出框与夹持/角度耦合。</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-main"><b>PiPER-Phoenix-JEPA：冻结视觉轻量化策略（20M）</b> - 独立研发<span class="sep">|</span><span class="tech-inline">冻结编码器、JEPA / VISReg+SADL、在线自校准</span><a class="entry-link" href="https://github.com/heliang-pu/PiPER-Phoenix-JEPA">GitHub</a></div>
+          <div class="entry-time">2026</div>
+        </div>
+        <ul class="bullets">
+          <li><b>零真值高盲测</b>：冻结视觉编码器、仅训 <b>~20M</b> 轻量策略单次前向直出 3.2 s 动作（单卡 4090 <b>16.6 ms</b>，较 Phoenix <b>快 35×</b>），训练零仿真真值并融桌面米制投影、JEPA 特征预测与纠偏记忆；Isaac Sim 5.1 四任务（零夹爪补偿）正式布局 <b>119/120（99.2%）</b>、带标定误差与真机机位单次全新盲测达 <b>114–116/120（96.7%）</b>，手臂轮廓在线自校准将相机挪偏套杯从 <b>3/16 拉回 16/16</b>。</li>
         </ul>
       </div>
 
@@ -430,7 +440,7 @@
       <table class="skill-table">
         <tr>
           <td class="sk-key">VLA 与世界动作模型</td>
-          <td>熟悉 WAM（Phoenix-MWA、InternW0、OpenWAM）与 VLA / 模仿学习（π0 / π0.5 / π0.6、MAI-Gym-9B、ACT、Diffusion Policy、GR00T），理解 Flow Matching 与动作分块；具备 32×A100 分布式训练（DDP）、Offline RL（RECAP）、LoRA、触觉融合、时序记忆（SLA-MEM）与 VLM 长时程规划经验。</td>
+          <td>熟悉 WAM（Phoenix-MWA、Phoenix-JEPA、InternW0、OpenWAM）与 VLA / 模仿学习（π0 / π0.5 / π0.6、MAI-Gym-9B、ACT、Diffusion Policy、GR00T），理解 Flow Matching、JEPA（VISReg+SADL）与动作分块；具备 32×A100 后训练（DDP）、Offline RL（RECAP）、LoRA、触觉融合、时序记忆（SLA-MEM）与 VLM 长时程规划经验。</td>
         </tr>
         <tr>
           <td class="sk-key">数据与仿真评测</td>
@@ -438,7 +448,7 @@
         </tr>
         <tr>
           <td class="sk-key">传统控制与标定</td>
-          <td>掌握 Pinocchio / URDF 正逆运动学、5 mm 点云整臂避障（cKDTree）与安全保护；具备手眼标定、YOLO11s-seg 追踪、SIFT + Cauchy 位移跟踪、Legendre / LOO 触控补偿及 CAD / 3D 打印工装能力。</td>
+          <td>掌握 Pinocchio / URDF 正逆运动学、5 mm 点云整臂避障（cKDTree）与安全保护；具备手眼标定、手臂轮廓在线自校准（selfcal）、YOLO11s-seg 追踪、SIFT + Cauchy 位移跟踪、Legendre / LOO 触控补偿及 CAD / 3D 打印工装能力。</td>
         </tr>
         <tr>
           <td class="sk-key">工程栈与真机部署</td>
